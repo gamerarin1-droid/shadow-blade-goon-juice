@@ -971,7 +971,7 @@ def resolve_turn(
 
 
 def show_enemy_turn(turn, enemy, enemy_health, enemy_turn, history,
-                    feint_streak=0, enemy_advantage=False):
+                    feint_streak=0, enemy_advantage=False, extra=""):
     """Display enemy health, its clue, anticipation, and past behaviour."""
     feint_note = ""
     if feint_streak == 1:
@@ -994,7 +994,8 @@ def show_enemy_turn(turn, enemy, enemy_health, enemy_turn, history,
         f"{enemy_health}/{max_health}\n\n"
         f"[italic yellow]{enemy_turn['clue']}[/italic yellow]{feint_note}"
         f"{advantage_note}\n\n"
-        f"[dim]Recent: {format_history(history)}[/dim]",
+        + (f"{extra}\n\n" if extra else "")
+        + f"[dim]Recent: {format_history(history)}[/dim]",
         title=f"Turn {turn} — {enemy.get('name', ENEMY_NAME)}",
         border_style="red",
         padding=(1, 2),
@@ -1002,7 +1003,7 @@ def show_enemy_turn(turn, enemy, enemy_health, enemy_turn, history,
 
 
 def show_player_status(player_health, max_health, stance, opening, techniques=None,
-                       sharpened_edge=0, consumable_status=""):
+                       sharpened_edge=0, consumable_status="", extra=""):
     """Display the player's health, stance, techniques and consumable state."""
     stance_label = STANCES[stance]["label"]
     opening_text = ""
@@ -1033,7 +1034,8 @@ def show_player_status(player_health, max_health, stance, opening, techniques=No
         f"[bold cyan]{PLAYER_NAME}[/bold cyan] — [bold white]{stance_label}[/bold white]\n"
         f"{health_bar(player_health, max_health, 'cyan')}  "
         f"{player_health}/{max_health}{opening_text}{technique_text}"
-        f"{sharpened_text}{consumable_text}",
+        f"{sharpened_text}{consumable_text}"
+        + (f"\n{extra}" if extra else ""),
         border_style="cyan",
         padding=(1, 2),
     ))
@@ -1073,336 +1075,17 @@ def show_phase_transition(enemy, phase, opening=False):
     animator.beat(0.2)
 
 
-def play_fight(enemy, stance, player_state, rng=None):
+def play_fight(enemy, stance, player_state, rng=None, ui=None):
     """Run one duel from start to finish.
 
     enemy is a profile from content.py, stance is the run stance, and
-    player_state is RunState.player_combat_state(). A fresh attack
-    sequence and fresh per-duel state are created every fight.
-    Returns a dictionary with outcome, health and technique charges.
+    player_state is RunState.player_combat_state(). The duel loop itself
+    lives in duel.py, which layers the tactical systems from tactics.py
+    (initiative, posture, qi, adaptation, range, strings, reading,
+    injuries and clashes) on top of resolve_turn above.
+    Returns a dictionary with outcome, health, techniques, items,
+    Sharpened Edge and injuries.
     """
-    if rng is None:
-        rng = random
+    from duel import Duel  # imported here: duel.py imports this module
 
-    enemy = dict(enemy)
-    max_health = player_state.get("max_health", PLAYER_MAX_HEALTH)
-    player_health = player_state.get("health", max_health)
-    enemy_health = enemy.get("hp", ENEMY_MAX_HEALTH)
-    techniques = dict(player_state.get("techniques", {}))
-    sharpened_edge = player_state.get("sharpened_edge", 0)
-    items = dict(player_state.get("items", {}))
-    katana_bonus = KATANA_DASH_BONUS if player_state.get("ash_gate_katana") else 0
-    tachi_bonus = TACHI_IAIDO_BONUS if player_state.get("tidebound_tachi") else 0
-
-    # Charm and relic effects refresh at the start of every duel.
-    jade_active = player_state.get("jade_protection", False)
-    warrior_active = player_state.get("warrior_resolve", False)
-    mask_active = player_state.get("mask_focus", False)
-    reed_sandals_active = player_state.get("reed_sandals", False)
-    bell_charm_active = player_state.get("bell_charm", False)
-
-    # Enemy-specific refinements. Stage 1-10 profiles define none, so
-    # their fights behave exactly as before.
-    feint_bonus_extra = enemy.get("feint_bonus_extra", 0)
-    feint_limit_delta = enemy.get("feint_limit_delta", 0)
-
-    phases = enemy.get("phases") or []
-    if phases:
-        phase_turns = build_phase_turns(enemy, rng)
-        phase_counters = {0: 0}
-        current_phase_index = 0
-        show_phase_transition(enemy, phases[0], opening=True)
-        enemy_turns = None
-    else:
-        phase_turns = None
-        enemy_turns = build_enemy_turns(
-            20,
-            rng,
-            enemy.get("weights"),
-            enemy.get("tell_schedule"),
-            enemy.get("weights_cycle"),
-        )
-        # A mini-boss may have a single repeating special line.
-        apply_special_turns(enemy_turns, enemy.get("special"))
-
-    history = []
-    chudan_heal_used = False
-    gedan_guard = True
-    opening_ready = False
-    feint_streak = 0
-    iaido_streak = 0
-    consumable_used = False  # one consumable per duel, reset by a new fight
-    feint_openings = 0       # safe Feint-created openings used this duel
-    safe_feint_limit = (
-        KAGERO_SAFE_FEINTS if stance in ("Kagero", "Kagebushi") else FEINT_SAFE_OPENINGS
-    )
-    safe_feint_limit = net_safe_feint_limit(
-        safe_feint_limit, player_state.get("equipped_weapon"), stance
-    )
-    safe_feint_limit = max(0, safe_feint_limit + feint_limit_delta)
-    reed_sandals_used = False
-    enemy_advantage = False  # set when the player parries an enemy Feint
-    last_action = None
-    last_feint_succeeded = False
-    last_iaido_from_feint = False
-    turn = 1
-
-    while player_health > 0 and enemy_health > 0:
-        if phase_turns is not None:
-            phase_index = phase_index_for_health(
-                enemy_health, enemy.get("hp", ENEMY_MAX_HEALTH), phases
-            )
-            if phase_index != current_phase_index:
-                current_phase_index = phase_index
-                phase_counters.setdefault(phase_index, 0)
-                show_phase_transition(enemy, phases[phase_index])
-
-            phase_turn = phase_counters[phase_index]
-            phase_counters[phase_index] += 1
-            current_turns = phase_turns[phase_index]
-            enemy_turn = current_turns[phase_turn % len(current_turns)]
-        else:
-            enemy_turn = enemy_turns[(turn - 1) % len(enemy_turns)]
-        intent = enemy_turn["attack"]
-
-        show_enemy_turn(
-            turn, enemy, enemy_health, enemy_turn, history,
-            feint_streak, enemy_advantage,
-        )
-
-        usable = usable_consumables(items, player_health, max_health, techniques)
-        consumable_label = consumable_menu_label(consumable_used, usable)
-        if consumable_used:
-            consumable_status = "Consumable: already used this duel."
-        elif usable:
-            consumable_status = "Consumable: ready (one per duel)."
-        else:
-            consumable_status = "Consumable: none usable."
-
-        show_player_status(
-            player_health,
-            max_health,
-            stance,
-            opening_ready,
-            techniques,
-            sharpened_edge,
-            consumable_status,
-        )
-
-        action = ask_player_action(
-            available_actions(techniques, consumable_label)
-        )
-        if action is None:
-            console.print("[yellow]You lower your blade and leave the duel.[/yellow]")
-            return {
-                "outcome": "abandoned",
-                "health": player_health,
-                "techniques": techniques,
-                "sharpened_edge": sharpened_edge,
-                "items": items,
-            }
-
-        # --- Consumables: at most one per duel, never outside a duel ---
-        if action == consumable_label:
-            if consumable_used:
-                console.print("[yellow]You have already used a consumable this duel.[/yellow]")
-                continue
-            if not usable:
-                console.print("[dim]Nothing in your pack can be used right now.[/dim]")
-                continue
-
-            consumable_result = ask_consumable(
-                items, player_health, max_health, techniques
-            )
-            if consumable_result is None:
-                continue
-            if consumable_result["used"]:
-                consumable_used = True
-                player_health = consumable_result["health"]
-                techniques = consumable_result["techniques"]
-                items = consumable_result["items"]
-                console.print(f"[green]{consumable_result['message']}[/green]")
-                console.print("[dim]Using an item does not pass the turn.[/dim]")
-            else:
-                console.print(f"[yellow]{consumable_result['message']}[/yellow]")
-            continue
-
-        # Technique actions use one charge. The menu hides empty techniques.
-        technique_key = TECHNIQUE_ACTIONS.get(action)
-        if technique_key and techniques.get(technique_key, 0) <= 0:
-            console.print("[yellow]You have no charges of that technique left.[/yellow]")
-            continue
-
-        counter_bonus = 0
-        if warrior_active:
-            counter_bonus += WARRIOR_RESOLVE_BONUS
-        if mask_active:
-            counter_bonus += MASK_FOCUS_BONUS
-
-        # The enemy adapts to a repeated or alternating Feint pattern.
-        alternating_feint = (
-            action == "Feint"
-            and last_action == "Iaido Strike"
-            and last_iaido_from_feint
-        )
-        feint_adapted = (
-            action == "Feint"
-            and (alternating_feint or feint_openings >= safe_feint_limit)
-        )
-        # Reed Sandals protect the first Feint that would have been read.
-        reed_blocked = False
-        if feint_adapted and reed_sandals_active and not reed_sandals_used:
-            feint_adapted = False
-            reed_sandals_used = True
-            reed_blocked = True
-
-        result = resolve_turn(
-            action,
-            intent,
-            stance,
-            opening_ready,
-            gedan_guard,
-            feint_streak,
-            counter_bonus,
-            JADE_REDUCTION if jade_active else 0,
-            iaido_streak,
-            feint_adapted,
-            katana_bonus,
-            tachi_bonus,
-            player_state.get("equipped_weapon"),
-        )
-        if reed_blocked:
-            result["messages"].append((
-                "The Reed Sandals hide your first feint; he cannot read it.",
-                "cyan",
-            ))
-
-        # Scheduled specials hit harder only when the read was wrong.
-        special = enemy_turn.get("special")
-        if (
-            special
-            and intent == special.get("attack")
-            and result["player_damage"] > 0
-        ):
-            result["player_damage"] += special.get("bonus", 0)
-            result["messages"].append((
-                f"{special.get('name', 'The special attack')} lands with full "
-                f"weight: +{special.get('bonus', 0)} damage.",
-                "red",
-            ))
-
-        if technique_key:
-            techniques[technique_key] -= 1
-
-        # Sharpened Edge is spent only when a player attack actually lands.
-        if sharpened_edge > 0 and result["enemy_damage"] > 0:
-            result["enemy_damage"] += SHARPENED_EDGE_BONUS
-            sharpened_edge -= 1
-            result["messages"].append((
-                f"Sharpened Edge adds {SHARPENED_EDGE_BONUS} damage.",
-                "cyan",
-            ))
-
-        # A charm or relic counter bonus is spent once it is used.
-        if result["counter_success"] and counter_bonus > 0:
-            warrior_active = False
-            mask_active = False
-        if jade_active and result["player_damage"] > 0:
-            jade_active = False
-
-        # A parried enemy Feint empowers his next committed cut, but
-        # only if that cut actually lands. A clean defence clears it.
-        followup_bonus = FEINT_FOLLOWUP_BONUS + feint_bonus_extra
-        if enemy_advantage and intent != "feint":
-            if result["player_damage"] > 0 and stance != "Kagero":
-                if bell_charm_active:
-                    bell_charm_active = False
-                    result["messages"].append((
-                        "The Bell Charm silences the feint follow-up: no bonus damage.",
-                        "cyan",
-                    ))
-                elif followup_bonus > 0:
-                    result["player_damage"] += followup_bonus
-                    result["messages"].append((
-                        f"His feint set up this cut: +{followup_bonus} damage.",
-                        "red",
-                    ))
-            elif result["player_damage"] > 0:
-                result["messages"].append((
-                    "Kagerō breaks the line of his feint. The follow-up gains no weight.",
-                    "cyan",
-                ))
-            enemy_advantage = False
-        if result["baited"]:
-            enemy_advantage = True
-
-        player_health = max(0, player_health - result["player_damage"])
-        enemy_health = max(0, enemy_health - result["enemy_damage"])
-
-        # Any action other than Feint breaks the predictable rhythm.
-        if action == "Feint":
-            feint_streak += 1
-        else:
-            feint_streak = 0
-
-        # Consecutive Iaido draws are read by the enemy.
-        if action == "Iaido Strike":
-            iaido_streak += 1
-        else:
-            iaido_streak = 0
-
-        # Track Feint patterns. Iaido immediately after a successful
-        # Feint marks an alternating rhythm the enemy can learn.
-        if action == "Feint":
-            last_feint_succeeded = result["opening_granted"]
-            if last_feint_succeeded:
-                feint_openings += 1
-            elif result["feint_failed"]:
-                # Once he reads the pattern, this duel's safe openings are gone.
-                feint_openings = max(feint_openings, safe_feint_limit)
-            last_iaido_from_feint = False
-        elif action == "Iaido Strike":
-            last_iaido_from_feint = (
-                last_action == "Feint" and last_feint_succeeded
-            )
-            last_feint_succeeded = False
-        else:
-            last_feint_succeeded = False
-            last_iaido_from_feint = False
-        last_action = action
-
-        # Chudan's recovery is once per duel.
-        player_health, chudan_heal_used, healed = chudan_heal(
-            player_health, chudan_heal_used, result["parry_success"], stance, max_health
-        )
-        if healed:
-            result["messages"].append(("Chudan closes a small wound (+1 HP).", "green"))
-
-        if stance == "Gedan" and result["defensive_failure"]:
-            gedan_guard = False
-        if result["opening_granted"]:
-            opening_ready = True
-        elif result["opening_used"]:
-            opening_ready = False
-
-        history.append((turn, intent))
-
-        animator.combat_beat(console, action, result, intent=intent)
-        console.print(f"[bold white]Turn {turn} — {action}[/bold white]")
-        for text, color in result["messages"]:
-            console.print("  ", end="")
-            animator.type_line(console, text, color, rate=0.6)
-
-        turn += 1
-
-    if enemy_health <= 0 and player_health > 0:
-        outcome = "victory"
-    else:
-        outcome = "defeat"
-    return {
-        "outcome": outcome,
-        "health": player_health,
-        "techniques": techniques,
-        "sharpened_edge": sharpened_edge,
-        "items": items,
-    }
+    return Duel(enemy, stance, player_state, rng=rng, ui=ui).run()

@@ -124,6 +124,52 @@ on an animation.
 - No new third-party dependencies. No full-screen redraw loop.
 - Combat, rewards and progression logic were not changed.
 
+## Milestone 3 — Tactical combat (nine systems)
+
+The duel used to be one loop: read the clue, pick the answer. It is now
+a two-sided fight. New modules:
+
+- `tactics.py` — pure rules for all nine systems (no terminal code).
+- `duel.py` — the duel loop (`Duel`), split into defence turns, offence
+  turns, attack strings and clashes. All input/output goes through a UI
+  object: `TerminalUI` for the game, `QuietUI` for scripted tests.
+- `combat.play_fight()` keeps its signature and now delegates to `Duel`.
+  `resolve_turn()` and every original rule, item and stance are unchanged.
+
+| # | System | How it works |
+| --- | --- | --- |
+| 1 | Initiative | A clean parry, counter, feint opening, clash win or fully read string gives you the tempo. On your tempo you attack (Strike High / Strike Low / Heavy Blow / Pressing Feint, or Iaido from an opening) and he picks a guard, evade or counter. Max 3 offence turns in a row. |
+| 2 | Posture | Second bar for both sides. Fill his to shatter his guard and unlock **Execution**. Fill yours and you stagger: next clue is hidden and techniques are locked. Posture recovers 1 per unpressured turn. |
+| 3 | Qi | Pool = 4 + 2×Spirit. **Qi Surge** (2 qi) empowers the next landing hit (+3 dmg, +2 posture). On empty qi you can force it, risking **qi deviation** (backlash + smaller pool). **Regulate Breath** restores qi and posture but leaves you undefended. |
+| 4 | Adaptation | Enemies track your recent actions. Lean on one answer and he shifts his attacks (or guards) to punish it. Bosses notice after 2 of 4, regulars after 3 of 4. |
+| 5 | Range | Close / Mid / Far. Weapons hit +1 at their band and −2 two bands off (Kusarigama: any band). Dash Slash closes in, **Step Back** opens up; enemies pull toward their own band and hit +1 there. |
+| 6 | Strings | From turn 3, foes may chain 2 strikes (bosses up to 3). Later strikes use ambiguous clues. Answer from Parry High/Low, Dash Slash, Step Back. A clean string gives tempo, qi and posture damage. |
+| 7 | Reading | Perception vs enemy Deception. −1: reliable clues blur. −2: clues may lie (you are warned). +1/+2: insight on ambiguous/deceptive clues and on his guard during your tempo. |
+| 8 | Injuries | Strike High wounds his arm (weaker hits), Strike Low his leg (no evasion, no repositioning). Heavy hits wound your arm, sweeps your leg. Your wounds persist between duels; healing items close one, a boss victory closes all. |
+| 9 | Clashes | An unopened Iaido into a committed cut, or an attack into his counter, becomes a clash: Push > Slip > Yield > Push. Same choice → Strength vs his power. |
+
+### Stats
+
+`RunState.stats` = Strength, Perception, Spirit (start at 1, cap 6). After
+every boss and mini-boss victory the player trains one stat by 1. Stats
+are run-only; `progress.json` is unchanged.
+
+### Open-world hook
+
+`player_state["encounter"]` already supports `"ambush"` (you start with
+the initiative and he starts with 3 posture damage) and `"caught"` (you start
+with 3 posture damage at the wrong range). `player_state["range"]` sets the
+starting band. The future open world only needs to pass these in.
+
+### Tests and balance
+
+- `tests/test_tactics.py`: 52 tests covering each system, stats, wound
+  persistence and full scripted duels against every enemy.
+- Total: **85 tests pass**.
+- 3,000 random simulated duels (all enemies, weapons, stances, encounters)
+  finished without errors. With random play, default stats and no items,
+  the win rate is 47% (the old combat: 50%).
+
 ## Tests
 
 `tests/test_movesets.py` covers:
@@ -167,8 +213,9 @@ prompts; real keypress navigation was not automated in this environment.
 
 ## Next milestones
 
-1. Wire combo chains into turn state (action-sequence tracking and
+1. Feed open-world approach (facing, position) into `encounter`/`range`.
+2. Wire combo chains into turn state (action-sequence tracking and
    finisher effects) with regression tests.
-2. Add weapon-specific enemy reactions and weapon acquisition events.
-3. Build a presentation adapter that maps `presentation_keys()` to a 2D
+3. Add weapon-specific enemy reactions and weapon acquisition events.
+4. Build a presentation adapter that maps `presentation_keys()` to a 2D
    engine without changing combat rules.

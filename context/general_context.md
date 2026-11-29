@@ -55,8 +55,9 @@ questionary
 | `context/general_context.md` | This handoff document |
 | `context/AGENTS.md` | Intentionally blank |
 
-The project is **not a Git repository**. Changes exist only on disk. Do not
-assume version control can recover anything.
+The project is a Git repository backed up at
+`https://github.com/dragonpwoh01/Shadowblade`. See `PROJECT_STATUS.md` for
+the latest milestones (movesets, animation, tactical combat).
 
 ## 4. Architecture overview
 
@@ -475,4 +476,4 @@ py -c "import ast, pathlib; ast.parse(pathlib.Path('main.py').read_text(encoding
 - Use `$env:PYTHONIOENCODING="utf-8"` when printing accented stance labels.
 - Temporary directory preferred for tests:
   `C:\Users\ASUS\AppData\Local\Temp\opencode`.
-- Not a Git repository; there is no undo history.
+- Git repository with a GitHub remote; commit stable states.

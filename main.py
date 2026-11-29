@@ -31,6 +31,7 @@ from progress import load_unlocked_stances, save_unlocked_stances, unlock_stance
 from animation import animator, menu_style
 from movesets import moveset_summary
 from run_state import RunState
+from tactics import INJURY_TEXT, STAT_LABELS, TACTICAL_HELP
 from settings import VALID_SPEEDS, load_settings, save_settings
 from synergies import (
     WEAPONS,
@@ -108,6 +109,10 @@ def show_instructions():
     )
     console.print(f"\nRegions: {region_lines}")
     console.print("[dim]Unlocked techniques appear in your combat menu while charges remain.[/dim]")
+
+    console.print("\n[bold cyan]The deeper duel[/bold cyan]")
+    for name, description in TACTICAL_HELP:
+        console.print(f"  [bold white]{name}[/bold white] — [dim]{description}[/dim]")
 
 
 def choose_stance(unlocked=None):
@@ -325,6 +330,16 @@ def show_inventory(state):
     else:
         lines.append("[dim]Items: none carried.[/dim]")
 
+    lines.append("")
+    lines.append("[bold cyan]Martial stats[/bold cyan]")
+    for key, value in state.stats.items():
+        lines.append(f"  [white]{key.title()} {value}[/white] [dim]— {STAT_LABELS[key].split(' — ')[1]}[/dim]")
+    wounds = [(part, count) for part, count in state.injuries.items() if count]
+    if wounds:
+        lines.append("[bold red]Wounds[/bold red] [dim](healing items close one; a boss victory closes all)[/dim]")
+        for part, count in wounds:
+            lines.append(f"  [red]{part.title()} x{count}[/red] [dim]— {INJURY_TEXT[part]}[/dim]")
+
     if state.sharpened_edge > 0:
         lines.append("")
         lines.append("[bold cyan]Combat bonuses[/bold cyan]")
@@ -336,6 +351,24 @@ def show_inventory(state):
     animator.separator(console, "─", "cyan")
     console.print(Panel("\n".join(lines), title="Inventory", border_style="cyan", padding=(1, 2)))
     animator.beat(0.15)
+
+
+def choose_stat_training(state):
+    """After a boss or mini-boss, the duel teaches you: +1 to one stat."""
+    trainable = state.trainable_stats()
+    if not trainable:
+        return
+    labels = [f"{STAT_LABELS[key]} (now {state.stats[key]})" for key in trainable]
+    console.print()
+    animator.section(console, "The duel teaches you", "Raise one martial stat.", "magenta")
+    pick = questionary.select(
+        "Train which stat?", choices=labels, pointer=">", style=menu_style(),
+    ).ask()
+    if pick is None:
+        return
+    key = trainable[labels.index(pick)]
+    state.train_stat(key)
+    console.print(f"[magenta]{key.title()} rises to {state.stats[key]}.[/magenta]")
 
 
 def show_fight_result(outcome, enemy):
@@ -868,7 +901,11 @@ def play_run(state):
             console.print(f"[green]Ashen Heart restores {healed} HP.[/green]")
 
         kind = enemy.get("kind", "regular")
+        if kind in ("boss", "miniboss"):
+            choose_stat_training(state)
         if kind == "boss":
+            if state.rest_wounds():
+                console.print("[green]With the gate fallen, you bind every wound.[/green]")
             region = state.current_region()
             newly_earned = state.grant_boss_reward(region["key"])
             if state.stage >= TOTAL_STAGES:

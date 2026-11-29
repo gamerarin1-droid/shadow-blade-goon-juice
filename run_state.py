@@ -27,6 +27,7 @@ from content import (
     WEAPON_REWARD_POOL,
     region_for_stage,
 )
+from tactics import DEFAULT_STATS, MAX_STAT, STAT_KEYS, empty_injuries
 
 PLAYER_MAX_HEALTH = 15
 MINIBOSS_CHANCE = 0.20
@@ -49,6 +50,9 @@ class RunState:
         self.techniques = {}   # technique key -> charges
         self.sharpened_edge = 0  # banked +2 attack bonuses
         self.completed = False
+        # Martial stats (tactics.py) and wounds that last between duels.
+        self.stats = dict(DEFAULT_STATS)
+        self.injuries = empty_injuries()
 
         # One fixed mini-boss roll per region, made once per run. The
         # developer panel never rerolls these.
@@ -253,6 +257,23 @@ class RunState:
         self.equipped_weapon = key
         return True
 
+    def train_stat(self, key):
+        """Raise one martial stat by 1. Returns True if it changed."""
+        if key not in STAT_KEYS or self.stats.get(key, 1) >= MAX_STAT:
+            return False
+        self.stats[key] = self.stats.get(key, 1) + 1
+        return True
+
+    def trainable_stats(self):
+        """Stats that are not yet at their cap."""
+        return [key for key in STAT_KEYS if self.stats.get(key, 1) < MAX_STAT]
+
+    def rest_wounds(self):
+        """A boss victory gives time to bind every wound."""
+        had_wounds = any(self.injuries.values())
+        self.injuries = empty_injuries()
+        return had_wounds
+
     def grant_boss_reward(self, region_key=None):
         """Award the major-boss blade for a region and equip it."""
         if region_key is None:
@@ -362,6 +383,8 @@ class RunState:
             "reed_sandals": self.has_item("reed_sandals"),
             "bell_charm": self.has_item("bell_charm"),
             "tidebound_tachi": self.equipped_weapon == "tidebound_tachi",
+            "stats": dict(self.stats),
+            "injuries": dict(self.injuries),
         }
 
     def apply_combat_result(self, result):
@@ -376,6 +399,7 @@ class RunState:
         self.sharpened_edge = max(
             0, result.get("sharpened_edge", self.sharpened_edge)
         )
+        self.injuries = dict(result.get("injuries", self.injuries))
 
     def heal_after_victory(self):
         """Ashen Heart recovery. Returns the HP actually healed."""

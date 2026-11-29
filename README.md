@@ -48,6 +48,22 @@ Every duel is a test of observation, timing and decision-making.
 
 Enemies have different fighting tendencies. Some favour aggressive pressure, others use deception, defensive tactics or powerful committed attacks.
 
+### The deeper duel
+
+Combat is a two-sided fight, not just a reaction test:
+
+- **Initiative**: win an exchange and you attack next; now *he* has to read *you*.
+- **Posture**: break his guard for an Execution, or stagger if yours breaks.
+- **Qi**: surge it into a strike, breathe to recover it, or force it and risk qi deviation.
+- **Adaptation**: lean on one answer and he learns to punish it.
+- **Range**: Close / Mid / Far, and every weapon has a home band.
+- **Strings**: strong foes chain two or three strikes together.
+- **Reading**: your Perception against his Deception decides how honest the clues are.
+- **Wounds**: cut an arm or a leg, and carry your own wounds into the next duel.
+- **Clashes**: when both blades commit: Push, Slip or Yield.
+
+Stats (Strength, Perception, Spirit) grow after every boss and mini-boss.
+
 **Important:** An enemy's introduction describes its fighting style, not necessarily its next move. You must read each combat clue individually.
 
 ## 🗡️ Weapons

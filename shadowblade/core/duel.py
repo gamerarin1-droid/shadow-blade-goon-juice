@@ -13,6 +13,7 @@ future Godot frontend implements the same handful of methods.
 import random
 
 from shadowblade.core import combat
+from shadowblade.core import styles as style_data
 from shadowblade.core import tactics as tx
 from shadowblade.core.movesets import net_safe_feint_limit
 
@@ -172,7 +173,33 @@ class Duel:
         self.enemy_posture_max = tx.enemy_posture_max(self.enemy)
         self.enemy_broken = 0
         self.player_staggered = False
-        self.qi_cap = tx.qi_max(self.stats)
+        # --- Martial arts style (styles.py) ---
+        self.style_key = ps.get("style")
+        if self.style_key:
+            self.mods = style_data.style_mods(self.style_key)
+            self.style_name = style_data.get_style(self.style_key)["name"]
+            self.art_name = style_data.get_style(self.style_key)["art"]
+        else:
+            self.mods = {name: 0 for name in (
+                "attack", "counter", "dash", "heavy", "guard", "poise", "posture",
+                "qi", "surge", "tempo", "evasion", "read",
+            )}
+            self.mods.update({"signature": None, "power": 0})
+            self.style_name = self.art_name = None
+        self.sig = self.mods["signature"]
+        self.sig_power = self.mods["power"]
+        self.player_posture_max = tx.PLAYER_POSTURE_MAX + self.mods["poise"]
+        if self.sig == "fortress":
+            self.player_posture_max += 2 * self.sig_power
+        if self.sig == "dominion":
+            self.enemy_posture_max = max(4, (self.enemy_posture_max * 2) // 3)
+        self.max_chain = max(1, tx.MAX_OFFENCE_CHAIN + self.mods["tempo"])
+        self.hits_landed = 0
+        self.chain_hits = 0
+        self.blows_absorbed = 0
+        self.asura_stacks = 0
+
+        self.qi_cap = tx.qi_max(self.stats) + self.mods["qi"]
         self.qi = (self.qi_cap + 1) // 2
         self.surge_ready = False
         self.band = ps.get("range", "mid")
@@ -183,6 +210,12 @@ class Duel:
         self.offence_habits = []
         self.clash_history = []
         self._apply_encounter(ps.get("encounter"))
+        if self.sig == "first_strike":
+            self.initiative = "player"
+            self.enemy_posture += self.sig_power + 1
+            self.ui.note(
+                f"{self.art_name}! You move first — the tempo is yours.", "bold green",
+            )
 
     # ------------------------------------------------------------------
     # Setup helpers
@@ -221,7 +254,8 @@ class Duel:
         return self.enemy_turns[(self.turn - 1) % len(self.enemy_turns)]
 
     def _margin(self):
-        return tx.read_margin(self.stats, self.enemy)
+        bonus = self.mods["read"] + (self.sig_power if self.sig == "insight" else 0)
+        return tx.read_margin(self.stats, self.enemy) + bonus
 
     def _hit_damage(self, intent):
         if intent == "heavy":
@@ -239,8 +273,8 @@ class Duel:
             if self.injuries.get(part):
                 injuries.append(f"{label} x{self.injuries[part]}")
         lines = [
-            f"Posture {self._bar(self.player_posture, tx.PLAYER_POSTURE_MAX, 'yellow')} "
-            f"{self.player_posture}/{tx.PLAYER_POSTURE_MAX}",
+            f"Posture {self._bar(self.player_posture, self.player_posture_max, 'yellow')} "
+            f"{self.player_posture}/{self.player_posture_max}",
             f"Qi      {self._bar(self.qi, self.qi_cap, 'magenta')} {self.qi}/{self.qi_cap}",
             f"Range: {tx.BAND_LABELS[self.band]}  (your weapon wants "
             f"{tx.BAND_LABELS.get(tx.weapon_band(self.weapon), 'ANY')})",
@@ -347,7 +381,9 @@ class Duel:
     def _execute(self):
         """Finish a shattered guard. Passes the turn; he cannot attack."""
         bonus_notes = {"messages": []}
-        damage = self._empower(tx.execution_damage(self.stats), bonus_notes)
+        damage = self._empower(tx.execution_damage(self.stats), bonus_notes, "finisher")
+        if self.sig in ("drain", "asura_frenzy"):
+            self._style_heal(self.sig_power, f"{self.art_name} feeds on the kill", bonus_notes)
         messages = [(
             f"EXECUTION. You step through his shattered guard and cut for {damage}.",
             "bold green",
@@ -362,10 +398,17 @@ class Duel:
                             "counter_success": True})
         self.ui.exchange(self.turn, "Execution", result, None)
 
-    def _empower(self, damage, result):
-        """Apply Sharpened Edge and a charged Qi Surge to a landing hit."""
+    def _empower(self, damage, result, kind=None):
+        """Apply style, Sharpened Edge and a charged Qi Surge to a landing hit.
+
+        kind: "dash", "counter", "heavy", "strike", "clash", "finisher",
+        "feint" or None. It decides which style bonuses apply.
+        """
         if damage <= 0:
+            if kind in ("strike", "heavy"):
+                self.chain_hits = 0
             return damage
+        damage = self._style_bonus(damage, result, kind)
         if self.sharpened_edge > 0:
             damage += combat.SHARPENED_EDGE_BONUS
             self.sharpened_edge -= 1
@@ -373,14 +416,96 @@ class Duel:
                 f"Sharpened Edge adds {combat.SHARPENED_EDGE_BONUS} damage.", "cyan",
             ))
         if self.surge_ready:
-            damage += tx.QI_SURGE_DAMAGE
+            surge = tx.QI_SURGE_DAMAGE + self.mods["surge"]
+            if self.sig == "flow":
+                surge += self.sig_power
+            damage += surge
             self.enemy_posture += tx.QI_SURGE_POSTURE
             self.surge_ready = False
             result["messages"].append((
-                f"Your qi surge erupts through the blade: +{tx.QI_SURGE_DAMAGE}.",
+                f"Your qi surge erupts through the blade: +{surge}.",
                 "magenta",
             ))
         return damage
+
+    def _style_bonus(self, damage, result, kind):
+        """Class modifiers and signature arts on a hit that lands."""
+        if not self.style_key:
+            return damage
+        p = self.sig_power
+        bonus = self.mods["attack"]
+        notes = []
+        if kind == "dash":
+            bonus += self.mods["dash"]
+        elif kind == "heavy":
+            bonus += self.mods["heavy"]
+        elif kind == "counter":
+            bonus += self.mods["counter"]
+            if self.sig == "counter_storm":
+                bonus += p
+                self.enemy_posture += 1
+        posture = self.mods["posture"]
+        if self.sig == "crusher" and kind in ("heavy", "counter"):
+            posture += 2 * p
+        self.enemy_posture += posture
+
+        self.hits_landed += 1
+        if self.sig == "bloom" and self.hits_landed % 3 == 0:
+            bonus += 2 * p
+            notes.append(f"{self.art_name} — the blossoms open (+{2 * p})")
+        if self.sig == "rage" and self.player_health * 2 < self.max_health:
+            bonus += p + 1
+            notes.append(f"{self.art_name} — fury below half HP (+{p + 1})")
+        if self.sig == "momentum" and kind in ("strike", "heavy"):
+            self.chain_hits += 1
+            extra = min(self.chain_hits, p + 1)
+            bonus += extra
+            if extra > 1:
+                notes.append(f"{self.art_name} — momentum x{extra}")
+        if self.sig == "clash_master" and kind == "clash":
+            bonus += p + 1
+        if self.sig == "dominion":
+            bonus += p
+        if self.sig == "asura_frenzy" and self.asura_stacks:
+            bonus += self.asura_stacks
+            notes.append(f"{self.art_name} — {self.asura_stacks} wounds burn (+{self.asura_stacks})")
+
+        damage = max(1, damage + bonus)
+        if bonus > 0 and not notes:
+            notes.append(f"{self.style_name} (+{bonus})")
+        for note in notes:
+            result["messages"].append((note + ".", "bold magenta"))
+        return damage
+
+    def _mitigate(self, result, action=None, intent=None):
+        """Style defences against a blow that lands on you."""
+        damage = result["player_damage"]
+        if damage <= 0 or not self.style_key:
+            return
+        p = self.sig_power
+        if self.mods["evasion"] and intent == "heavy" and action in (
+            "Dash Slash", tx.STEP_BACK_ACTION,
+        ):
+            damage = max(0, damage - self.mods["evasion"])
+        if self.mods["guard"] and damage > 0:
+            damage = max(1, damage - self.mods["guard"])
+        if self.sig == "iron_body" and damage > 0 and self.blows_absorbed < p:
+            self.blows_absorbed += 1
+            damage = max(0, damage - p)
+            result["messages"].append((
+                f"{self.art_name} — the blow breaks on your body (-{p}).", "bold cyan",
+            ))
+        if self.sig == "dominion" and damage > 0:
+            damage += 1
+        if self.sig == "asura_frenzy" and damage > 0:
+            self.asura_stacks = min(p + 2, self.asura_stacks + 1)
+        result["player_damage"] = damage
+
+    def _style_heal(self, amount, reason, result):
+        healed = min(amount, self.max_health - self.player_health)
+        if healed > 0:
+            self.player_health += healed
+            result["messages"].append((f"{reason} (+{healed} HP).", "green"))
 
     def _range_and_wounds(self, result, enemy_attacked=True):
         """Distance and injury modifiers on both sides of an exchange."""
@@ -418,7 +543,7 @@ class Duel:
             self.enemy_broken = 2  # this turn's end and the whole next turn
             self.initiative = "player"
             self.ui.note("━━ HIS POSTURE BREAKS. His guard is shattered. ━━", "bold green")
-        if self.player_posture >= tx.PLAYER_POSTURE_MAX:
+        if self.player_posture >= self.player_posture_max:
             self.player_posture = 0
             self.player_staggered = True
             self.initiative = "enemy"
@@ -428,6 +553,8 @@ class Duel:
 
     def _end_turn(self, player_pressured, enemy_pressured):
         self.player_posture = tx.recover_posture(self.player_posture, player_pressured)
+        if self.sig == "fortress" and not player_pressured:
+            self.player_posture = max(0, self.player_posture - 1)
         if not self.enemy_broken:
             self.enemy_posture = tx.recover_posture(self.enemy_posture, enemy_pressured)
         self._check_breaks()
@@ -589,8 +716,29 @@ class Duel:
                 f"Your wounded leg is slow; his cut clips you for {extra}.", "red",
             ))
 
+        # Shadow feint: a feint that opens him also cuts.
+        if (
+            self.sig == "shadow_feint" and action == "Feint"
+            and result["opening_granted"] and result["enemy_damage"] <= 0
+        ):
+            result["enemy_damage"] = self.sig_power + 1
+            result["messages"].append((
+                f"{self.art_name} — the feint was never empty.", "bold magenta",
+            ))
+
         self._range_and_wounds(result)
-        result["enemy_damage"] = self._empower(result["enemy_damage"], result)
+        if action == "Dash Slash":
+            kind = "dash"
+        elif result["parry_success"] or result["counter_success"]:
+            kind = "counter"
+        elif action == "Iaido Strike":
+            kind = "finisher"
+        elif action == "Feint":
+            kind = "feint"
+        else:
+            kind = None
+        result["enemy_damage"] = self._empower(result["enemy_damage"], result, kind)
+        self._mitigate(result, action, intent)
 
         # Posture.
         player_gain, enemy_gain = tx.defence_posture(action, intent, result)
@@ -606,6 +754,13 @@ class Duel:
             self.qi = min(self.qi_cap, self.qi + tx.BREATH_QI)
         elif result["parry_success"] or result["counter_success"] or clash_won:
             self.qi = min(self.qi_cap, self.qi + 1)
+            if self.sig == "flow" and result["parry_success"]:
+                self.qi = min(self.qi_cap, self.qi + 1)
+        if (
+            self.sig == "drain" and result["enemy_damage"] > 0
+            and (result["parry_success"] or result["counter_success"])
+        ):
+            self._style_heal(self.sig_power, f"{self.art_name} drinks his force", result)
 
         # Wounds left on you.
         part = tx.player_injury_from_hit(intent, result["player_damage"])
@@ -736,6 +891,10 @@ class Duel:
             choice, enemy_choice, tx.player_power(self.stats),
             tx.enemy_power(self.enemy), self.rng,
         )
+        if outcome == "bind" and self.sig == "clash_master":
+            outcome = "win"
+        if outcome == "win" and self.sig == "clash_master":
+            result["enemy_damage"] += self.sig_power + 1
         result["messages"].append((
             f"CLASH — you {choice.lower()}, he chooses to {enemy_choice.lower()}.",
             "bold yellow",
@@ -846,6 +1005,8 @@ class Duel:
                 tx.player_power(self.stats, heavy=action == tx.HEAVY_BLOW),
                 tx.enemy_power(self.enemy), self.rng,
             )
+            if outcome == "bind" and self.sig == "clash_master":
+                outcome = "win"
             clash = tx.resolve_clash_outcome(action, outcome, self.stats)
             result["messages"].append((
                 f"CLASH — you {choice.lower()}, he chooses to {enemy_choice.lower()}.",
@@ -859,8 +1020,25 @@ class Duel:
                 self.qi = min(self.qi_cap, self.qi + 1)
 
         result = _defaults(result)
+        if (
+            self.sig == "shadow_feint" and action == tx.PRESSING_FEINT
+            and result["opening_granted"]
+        ):
+            result["enemy_damage"] = self.sig_power + 1
+            result["messages"].append((
+                f"{self.art_name} — the feint was never empty.", "bold magenta",
+            ))
         self._range_and_wounds(result)
-        result["enemy_damage"] = self._empower(result["enemy_damage"], result)
+        if result["clash"]:
+            kind = "clash"
+        elif action == tx.HEAVY_BLOW:
+            kind = "heavy"
+        elif action == tx.PRESSING_FEINT:
+            kind = "feint"
+        else:
+            kind = "strike"
+        result["enemy_damage"] = self._empower(result["enemy_damage"], result, kind)
+        self._mitigate(result, action, None)
 
         if result.get("enemy_injury") and result["enemy_damage"] > 0:
             self.enemy_injuries = tx.add_injury(self.enemy_injuries, result["enemy_injury"])
@@ -879,7 +1057,8 @@ class Duel:
         if not result["keep_initiative"]:
             self.initiative = "enemy"
             self.offence_chain = 0
-        elif self.offence_chain >= tx.MAX_OFFENCE_CHAIN and not self.enemy_broken:
+            self.chain_hits = 0
+        elif self.offence_chain >= self.max_chain and not self.enemy_broken:
             self.initiative = "enemy"
             self.offence_chain = 0
             result["messages"].append(("He wrenches the tempo back.", "yellow"))
@@ -895,7 +1074,7 @@ class Duel:
         )
         result = _defaults(result)
         self._range_and_wounds(result, enemy_attacked=False)
-        result["enemy_damage"] = self._empower(result["enemy_damage"], result)
+        result["enemy_damage"] = self._empower(result["enemy_damage"], result, "finisher")
         self.enemy_health = max(0, self.enemy_health - result["enemy_damage"])
         self.enemy_posture += 2
         self.opening_ready = False

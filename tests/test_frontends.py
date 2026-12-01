@@ -138,7 +138,7 @@ class TextualAppTests(unittest.TestCase):
             return seen
 
         seen = asyncio.run(scenario())
-        self.assertTrue(any(t.startswith("Take your stance") for t in seen), seen)
+        self.assertTrue(any(t.startswith("Take up which art") for t in seen), seen)
         self.assertTrue(seen and seen[-1].startswith("Choose your action"), seen)
 
 

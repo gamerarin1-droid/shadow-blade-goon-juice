@@ -11,6 +11,7 @@ progress.json / settings.json   saved progress + presentation settings
 shadowblade/
   core/                         PURE GAME LOGIC — no rich / questionary / textual
     combat.py                   exchange rules (resolve_turn), clues, stances, items
+    styles.py                   the 111 martial arts: rarities, classes, signatures
     tactics.py                  initiative, posture, qi, adaptation, range,
                                 strings, reading, injuries, clashes, stats
     duel.py                     one fight, turn by turn (Duel); talks to a ui adapter
@@ -22,6 +23,7 @@ shadowblade/
     port.py                     THE frontend interface (print / select / text / status)
     animation.py                typewriter text, separators, combat beats
     combat_view.py              duel panels + DuelView (the duel's ui adapter)
+    style_view.py               style cards, opening roll, scrolls, switching
   game.py                       run flow: title, stances, stages, rewards, menus
   frontends/
     textual_app.py              full-screen app: mouse buttons, log, sidebar

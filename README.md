@@ -1,6 +1,6 @@
 # ⚔️ SHADOW BLADE: SAMURAI DUELIST
 
-### Every strike has a consequence. Every duel tests your discipline.
+### 111 martial arts. Every strike has a consequence.
 
 **SHADOW BLADE: SAMURAI DUELIST** is a high-lethality samurai roguelike built around precision, timing, tactical decisions and mastery of the blade.
 
@@ -65,6 +65,184 @@ Combat is a two-sided fight, not just a reaction test:
 Stats (Strength, Perception, Spirit) grow after every boss and mini-boss.
 
 **Important:** An enemy's introduction describes its fighting style, not necessarily its next move. You must read each combat clue individually.
+
+## 🥋 The 111 Martial Arts
+
+Every run starts with **three random scrolls**: pick one martial art. Mini-bosses drop 2 scrolls (Uncommon or better), bosses drop 3 (Rare or better). Learned arts can be swapped between fights from the preparation menu, and each art brings its own weapon.
+
+**Rarities:** Common ★ · Uncommon ★★ · Rare ★★★ · Epic ★★★★ · Legendary ★★★★★ · **DEMON KING / ASURA** ★★★★★★ (same tier, two paths). Higher rarity = more stat points, more HP, stronger signature art. Start-roll odds: Common 46%, Uncommon 30%, Rare 15%, Epic 6.5%, Legendary 2%, Demon King 0.25%, Asura 0.25%.
+
+**Classes:**
+
+- 🛡 **Tank** — Soaks blows, never breaks, outlasts everyone.
+- 🔨 **Heavy Hitter** — Slow, committed, devastating. Every blow cracks guards.
+- ⚔ **Duelist** — Pure damage. Clean, fast, no wasted motion.
+- ⚡ **Speedster** — Gone before he swings. Fragile, but untouchable.
+- ↺ **Counter Master** — Lets him attack. Makes him regret it.
+- 🎭 **Trickster** — Feints, lies and broken rhythm.
+- ☯ **Qi Master** — Internal energy first, blade second.
+
+Every art has a **signature art** with a special rule (blooming combos, an iron body, berserk fury, life drain, first strike, clash mastery, demonic dominion, asura frenzy...).
+
+<details><summary><b>★ Common</b> (30)</summary>
+
+| Art | Class | Weapon | Signature |
+|---|---|---|---|
+| **Street Boxing** — Back-alley fight rings | Duelist | Fists & Palms | One-Two Combination |
+| **Shotokan Karate** — Okinawa to Tokyo | Duelist | Fists & Palms | Reverse Punch |
+| **Amateur Wrestling** — School mats | Tank | Fists & Palms | Sprawl and Grind |
+| **Kickboxing** — Ring sport | Duelist | Fists & Palms | Low-Kick Chain |
+| **Tavern Brawling** — Every harbour inn | Heavy Hitter | Fists & Palms | Bottle-Breaker Haymaker |
+| **Militia Spear Drill** — Village levies | Tank | Spear | Hold the Line |
+| **Village Staff** — Farm roads | Counter Master | Staff | Turning Pole |
+| **Bandit Saber** — Mountain hideouts | Heavy Hitter | Saber | Desperate Chop |
+| **Basic Swordsmanship** — Any dojo's first year | Duelist | Sword | Thousand Practice Cuts |
+| **Wooden Sword Drill** — Temple courtyards | Counter Master | Sword | Bokken Parry |
+| **Hunter's Knife Fighting** — Forest trappers | Speedster | Twin Blades | Skinning Flurry |
+| **Rope Dart** — Travelling performers | Trickster | Chain Weapon | Whirling Dart |
+| **Temple Sweeper's Broom** — Monastery chores | Counter Master | Staff | Sweeping the Dust |
+| **Iron Shirt Basics** — Wandering strongmen | Tank | Fists & Palms | Bronze Skin |
+| **Horse Stance Endurance** — Kung fu schools | Tank | Fists & Palms | Rooted Horse |
+| **Breath-Counting Fist** — Hermit huts | Qi Master | Fists & Palms | Ten Breaths |
+| **Third-Rate Sect Sword** — A forgotten sect | Duelist | Sword | Rotating Blossom Cut |
+| **Wandering Swordsman Basics** — The open road | Speedster | Sword | Road-Dust Draw |
+| **Classic Pugilism** — Gentlemen's clubs | Counter Master | Fists & Palms | Slip and Counter |
+| **Shuai Jiao** — Northern fairgrounds | Tank | Fists & Palms | Jacket Throw |
+| **Bare-Knuckle Prizefighting** — Riverside pits | Heavy Hitter | Fists & Palms | Last-Round Haymaker |
+| **Farmhand Flail** — Threshing floors | Heavy Hitter | Chain Weapon | Threshing Swing |
+| **Escort Agency Saber** — Caravan guards | Tank | Saber | Wagon Guard |
+| **Drunken Brawler** — Wine-house floors | Trickster | Fists & Palms | Stumbling Hook |
+| **Festival Sword Dance** — Spring festivals | Trickster | Sword | Ribbon Turn |
+| **Shadowboxing Feints** — Lonely training yards | Trickster | Fists & Palms | Ghost Opponent |
+| **Stone-Breaking Palm** — Quarry workers | Heavy Hitter | Fists & Palms | Bricks to Dust |
+| **Gate Guard Spear Wall** — City gates | Tank | Spear | Bristling Gate |
+| **Courier's Running Legs** — Imperial relay posts | Speedster | Fists & Palms | Relay Sprint |
+| **Luohan Fist** — Shaolin outer courtyard | Duelist | Fists & Palms | Arhat's Strike |
+
+</details>
+
+<details><summary><b>★★ Uncommon</b> (25)</summary>
+
+| Art | Class | Weapon | Signature |
+|---|---|---|---|
+| **Muay Thai** — Siam | Heavy Hitter | Fists & Palms | Art of Eight Limbs |
+| **Taekwondo** — Korea | Speedster | Fists & Palms | Tornado Kick |
+| **Judo** — Kodokan, Japan | Counter Master | Fists & Palms | Seoi Nage |
+| **Aikido** — Japan | Counter Master | Fists & Palms | Blending Wrist Lock |
+| **Capoeira** — Brazil | Trickster | Fists & Palms | Ginga Rhythm |
+| **Savate** — French docks | Speedster | Fists & Palms | Fouetté Whip Kick |
+| **Kendo** — Japan | Duelist | Sword | Men Strike Kiai |
+| **Kenjutsu** — Samurai schools | Duelist | Sword | Kesa-Giri |
+| **Bojutsu** — Okinawa | Counter Master | Staff | Six-Foot Reversal |
+| **Sojutsu** — Samurai spearmen | Duelist | Spear | Thrusting Dragon |
+| **Systema** — Northern forests | Qi Master | Fists & Palms | Breath-Led Strikes |
+| **Shaolin Long Fist** — Shaolin Temple | Duelist | Fists & Palms | Extended Arm Barrage |
+| **Pankration** — Ancient Olympia | Heavy Hitter | Fists & Palms | Olympic Strangle |
+| **Glima** — The northern isles | Tank | Fists & Palms | Belt-Hold Throw |
+| **Catch Wrestling** — Carnival tents | Tank | Fists & Palms | Hooker's Twist |
+| **Shorinji Kempo** — Japan | Counter Master | Fists & Palms | Defence-First Fist |
+| **Ninjutsu** — Iga and Koga | Trickster | Twin Blades | Vanishing Step |
+| **Gatka** — Punjab | Speedster | Saber | Spinning Saber Guard |
+| **Longsword Fencing** — Old European fight books | Duelist | Greatblade | Zornhau Wrath Strike |
+| **Rapier Fencing** — Fencing halls | Speedster | Sword | Measure and Lunge |
+| **Willow-Leaf Saber** — Southern militias | Duelist | Saber | Wrapping Head Cut |
+| **Battlefield Jujutsu** — Armoured samurai | Tank | Fists & Palms | Armoured Throw |
+| **Kobudo Tonfa** — Okinawan farmers | Counter Master | Twin Blades | Spinning Tonfa Block |
+| **Nine-Section Whip** — Northern kung fu | Trickster | Chain Weapon | Coiling Dragon Lash |
+| **Hwarang Sword** — Silla knights | Qi Master | Sword | Flower Knight's Cut |
+
+</details>
+
+<details><summary><b>★★★ Rare</b> (22)</summary>
+
+| Art | Class | Weapon | Signature |
+|---|---|---|---|
+| **Wing Chun** — Foshan | Counter Master | Fists & Palms | Chain Punch |
+| **Baguazhang** — Beijing | Speedster | Fists & Palms | Circle Walking |
+| **Xingyiquan** — Shanxi | Heavy Hitter | Fists & Palms | Crushing Fist |
+| **Chen Taijiquan** — Chen Village | Qi Master | Fists & Palms | Silk-Reeling Burst |
+| **Hung Gar Tiger-Crane** — Guangdong | Tank | Fists & Palms | Iron Wire Form |
+| **Choy Li Fut** — Guangdong | Heavy Hitter | Fists & Palms | Swinging Hammer Fist |
+| **Praying Mantis Fist** — Shandong | Speedster | Fists & Palms | Mantis Hook Hands |
+| **Eagle Claw** — Northern Shaolin | Counter Master | Fists & Palms | Seizing the Joint |
+| **Monkey Fist** — Mountain hermits | Trickster | Fists & Palms | Stolen Peach |
+| **Snake Fist** — Southern temples | Speedster | Fists & Palms | Striking Viper Fingers |
+| **White Crane** — Fujian | Counter Master | Fists & Palms | Spreading Wings |
+| **Kyokushin Karate** — Tokyo | Tank | Fists & Palms | Hundred-Man Kumite |
+| **Brazilian Jiu-Jitsu** — Rio de Janeiro | Counter Master | Fists & Palms | Guard Pull Reversal |
+| **Combat Sambo** — Northern military | Heavy Hitter | Fists & Palms | Leg Lock Ambush |
+| **Pencak Silat** — Malay archipelago | Trickster | Twin Blades | Kerambit Spiral |
+| **Kali Double Sticks** — Philippine islands | Speedster | Twin Blades | Sinawali Weave |
+| **Iaijutsu** — Samurai draw schools | Duelist | Sword | Single Draw |
+| **Naginatajutsu** — Temple warriors | Duelist | Spear | Reaping Arc |
+| **Lethwei** — Burma | Heavy Hitter | Fists & Palms | Headbutt Finisher |
+| **Hapkido** — Korea | Counter Master | Fists & Palms | Circle of Harmony |
+| **Sumo** — The sacred ring | Tank | Fists & Palms | Mountain Push |
+| **Bokator** — Angkor | Duelist | Fists & Palms | Lion Elbow |
+
+</details>
+
+<details><summary><b>★★★★ Epic</b> (16)</summary>
+
+| Art | Class | Weapon | Signature |
+|---|---|---|---|
+| **Emei Golden Summit Sword** — Emei Sect | Speedster | Sword | Golden Summit Flash |
+| **Kunlun Cloud-Treading Sword** — Kunlun Sect | Speedster | Sword | Cloud-Treading Step |
+| **Tang Clan Thousand-Poison Hands** — Sichuan Tang Clan | Trickster | Chain Weapon | Rain of Hidden Needles |
+| **Peng Clan Tiger Saber** — Hebei Peng Clan | Heavy Hitter | Saber | Five-Tiger Breaking Saber |
+| **Two Heavens as One** — The undefeated duelist's school | Duelist | Twin Blades | Crossed-Blade Pin |
+| **Way of the Intercepting Fist** — A legendary modern master | Counter Master | Fists & Palms | Stop-Hit |
+| **Muay Boran** — Ancient Siam | Heavy Hitter | Fists & Palms | Elephant Knee |
+| **Eight Drunken Immortals** — Taoist legends | Trickster | Fists & Palms | Immortal Staggers |
+| **Dragon Style** — Southern Shaolin | Qi Master | Fists & Palms | Dragon Rises from the Sea |
+| **Bajiquan Eight Extremes** — Cangzhou | Heavy Hitter | Fists & Palms | Iron Mountain Lean |
+| **Kalaripayattu** — Kerala | Speedster | Sword | Urumi Coil Strike |
+| **Flame-Breathing Swordsmanship** — Demon-hunter corps | Duelist | Sword | Ninth Form: Blazing Sun |
+| **Severing Advance Style** — Underground fight rings | Trickster | Fists & Palms | Iron Fortress Reversal |
+| **Pendulum Roll Boxing** — Prize-ring legends | Heavy Hitter | Fists & Palms | Infinity Weave |
+| **Kongtong Seven Injuries Fist** — Kongtong Sect | Qi Master | Fists & Palms | Seven Wounds Fist |
+| **Dog-Beating Staff** — The Beggar Sect | Counter Master | Staff | Trip, Seal, Sweep |
+
+</details>
+
+<details><summary><b>★★★★★ Legendary</b> (10)</summary>
+
+| Art | Class | Weapon | Signature |
+|---|---|---|---|
+| **Mount Hua Plum Blossom Sword** — Mount Hua Sect | Duelist | Sword | Twenty-Four Plum Blossom Swords |
+| **Shaolin Diamond Body** — Shaolin Temple | Tank | Fists & Palms | Vajra Indestructible Body |
+| **Wudang Taiji Sword** — Wudang Sect | Qi Master | Sword | Ten-Thousand Swords Return to One |
+| **Eighteen Dragon-Subduing Palms** — The Beggar Sect | Heavy Hitter | Fists & Palms | Haughty Dragon Repents |
+| **Namgung Heavenly Emperor Sword** — Namgung Clan | Duelist | Greatblade | Emperor's Edict |
+| **Nine Yang Divine Art** — A lost scripture | Qi Master | Fists & Palms | Endless Yang Fire |
+| **Sword Saint's Single Stroke** — A nameless hermit | Duelist | Sword | The Only Cut |
+| **Thousand-Hand Buddha Palm** — Shaolin Temple | Counter Master | Fists & Palms | Thousand Arms of Mercy |
+| **Flying Heaven God-Speed Sword** — A secret lineage | Speedster | Sword | Nine-Headed Dragon Flash |
+| **Big Dipper Pressure-Point Fist** — A doomed assassin clan | Trickster | Fists & Palms | Seven-Star Death Points |
+
+</details>
+
+<details><summary><b>★★★★★★ DEMON KING</b> (4)</summary>
+
+| Art | Class | Weapon | Signature |
+|---|---|---|---|
+| **Heavenly Demon Divine Art** — The Demonic Cult | Qi Master | Fists & Palms | Heavenly Demon Descends |
+| **Blood Demon Sword** — A cursed lineage | Duelist | Sword | Crimson Sky Massacre |
+| **Demon King's Black Flame Fist** — The abyssal throne | Heavy Hitter | Fists & Palms | Black Sun Rising |
+| **Sky-Devouring Demon Saber** — The Demonic Cult | Heavy Hitter | Saber | Swallow the Heavens |
+
+</details>
+
+<details><summary><b>★★★★★★ ASURA</b> (4)</summary>
+
+| Art | Class | Weapon | Signature |
+|---|---|---|---|
+| **Six-Armed Asura Fist** — The battlefield beyond death | Heavy Hitter | Fists & Palms | Six Hands of Wrath |
+| **Asura Slaughter Sword** — A war-god's oath | Duelist | Sword | Ten-Thousand Corpse Road |
+| **Asura Battle Body** — Eternal warfare | Tank | Fists & Palms | Undying War Body |
+| **War-God Asura Spear** — The heavenly war | Speedster | Spear | Heaven-Piercing Thrust |
+
+</details>
 
 ## 🗡️ Weapons
 

@@ -1,4 +1,4 @@
-"""Shadow Blade: Samurai Duelist — Ashen Province and Mistveil Lowlands.
+"""Shadow Blade: Martial Duelist — Ashen Province and Mistveil Lowlands.
 
 A run through twenty stages across two regions. Start the game with:  py main.py
 """
@@ -29,6 +29,14 @@ from shadowblade.core.progress import load_unlocked_stances, save_unlocked_stanc
 from shadowblade.ui import port
 from shadowblade.ui.animation import animator
 from shadowblade.ui.combat_view import DuelView
+from shadowblade.ui.style_view import (
+    choose_starting_style,
+    offer_style_scroll,
+    rarity_tag,
+    style_card,
+    switch_style_menu,
+)
+from shadowblade.core import styles as style_data
 from shadowblade.ui.port import console
 from shadowblade.core.movesets import moveset_summary
 from shadowblade.core.run_state import RunState
@@ -58,7 +66,10 @@ def show_title():
     animator.screen_clear(console)
     animator.separator(console, "═", "red")
     animator.type_line(console, "SHADOW BLADE", "bold red", slow=True)
-    animator.type_line(console, "SAMURAI DUELIST", "bold white", slow=True)
+    animator.type_line(console, "MARTIAL DUELIST", "bold white", slow=True)
+    animator.type_line(
+        console, "111 martial arts. One blade of fate.", "gold1",
+    )
     animator.beat(0.3)
     animator.type_line(
         console,
@@ -302,7 +313,7 @@ def show_inventory(state):
     """Show health, techniques and carried items."""
     lines = [
         f"[bold cyan]Health:[/bold cyan] {state.health}/{state.max_health}",
-        f"[bold cyan]Stance:[/bold cyan] {STANCES[state.stance]['label']}",
+        f"[bold cyan]Martial art:[/bold cyan] {style_label(state)}",
         "",
     ]
 
@@ -654,11 +665,11 @@ def switch_weapon(state):
         return
 
     lines = [
-        f"[bold cyan]Current Stance:[/bold cyan] {STANCES[state.stance]['label']}",
-        "[dim]🟢 Compatible (activates synergy)  |  🔴 Not Compatible (no synergy bonus)[/dim]",
+        f"[bold cyan]Martial art:[/bold cyan] {style_label(state)}",
+        "[dim]Your art decides your weapon type. 🟢 = classic blade form synergy.[/dim]",
     ]
     choices = []
-    for key in state.weapons:
+    for key in state.style_weapons():
         weapon = WEAPONS.get(key) or ITEMS[key]
         equipped_tag = " [EQUIPPED]" if state.equipped_weapon == key else ""
         compat_line = format_weapon_compatibility(key, weapon["name"], state.stance)
@@ -697,7 +708,7 @@ def switch_weapon(state):
     if picked is None or picked == "Back":
         return
 
-    for key in state.weapons:
+    for key in state.style_weapons():
         weapon = WEAPONS.get(key) or ITEMS[key]
         if weapon["name"] in picked:
             state.equip_weapon(key)
@@ -738,7 +749,9 @@ def preparation_menu(state, enemy):
             "Continue to the duel",
             "View inventory & techniques",
         ]
-        if state.weapons:
+        if len(state.styles) > 1:
+            choices.append("Switch martial art")
+        if len(state.style_weapons()) > 1:
             choices.append("Switch weapon")
         choices.extend([
             speak_label,
@@ -759,6 +772,9 @@ def preparation_menu(state, enemy):
             show_inventory(state)
         elif choice == "Switch weapon":
             switch_weapon(state)
+        elif choice == "Switch martial art":
+            switch_style_menu(state)
+            port.show_status(run_status_panel(state), inline=False)
         elif choice == speak_label:
             result = ask_for_test_stage(state)
             if result == "teleport":
@@ -845,11 +861,19 @@ def show_run_defeat(state):
     )
     animator.type_line(
         console,
-        "Stage, health, items and techniques will reset for a new run. "
-        "Permanent stance unlocks remain.",
+        "Stage, health, items, techniques and learned arts reset for a new run. "
+        "Three new scrolls await.",
         "dim",
     )
     animator.separator(console, "═", "red")
+
+
+def style_label(state):
+    """Coloured name of the run's current martial art (or legacy stance)."""
+    if state.style:
+        info = style_data.describe(state.style)
+        return f"[bold {info['rarity_color']}]{info['name']}[/bold {info['rarity_color']}] {rarity_tag(state.style)}"
+    return f"[white]{STANCES[state.stance]['label']}[/white]"
 
 
 def run_status_panel(state):
@@ -864,13 +888,18 @@ def run_status_panel(state):
         "",
         f"[bold cyan]HP[/bold cyan] {health_bar(state.health, state.max_health, 'cyan', 14)} "
         f"{state.health}/{state.max_health}",
-        f"Stance: [white]{STANCES[state.stance]['label']}[/white]",
+        f"Art: {style_label(state)}",
         f"Weapon: [white]{weapon}[/white]",
-        "",
-        "[bold magenta]Stats[/bold magenta]",
     ]
-    for key, value in state.stats.items():
-        lines.append(f"  {key.title():<11} {'◆' * value}{'◇' * (6 - value)} {value}")
+    if state.style:
+        info = style_data.describe(state.style)
+        lines.append(f"[dim]{info['class_icon']} {info['class_label']} · ✦ {info['art']}[/dim]")
+    if len(state.styles) > 1:
+        lines.append(f"[dim]{len(state.styles)} arts learned[/dim]")
+    lines += ["", "[bold magenta]Stats[/bold magenta]"]
+    for key, value in state.effective_stats().items():
+        shown = min(value, 10)
+        lines.append(f"  {key.title():<11} {'◆' * shown}{'◇' * max(0, 6 - shown)} {value}")
     wounds = [f"{part} x{count}" for part, count in state.injuries.items() if count]
     if wounds:
         lines += ["", "[bold red]Wounds:[/bold red] " + ", ".join(wounds)]
@@ -930,12 +959,13 @@ def play_run(state):
                 state.completed = True
                 return "completed"
             show_boss_reward(region, newly_earned)
+            offer_style_scroll(state, "boss")
             state.advance_stage()
             continue
         if kind == "miniboss":
             rewards = state.grant_miniboss_rewards(enemy["profile_key"])
             show_miniboss_rewards(rewards, enemy["profile_key"])
-            unlock_miniboss_stance(enemy["profile_key"])
+            offer_style_scroll(state, "miniboss")
         else:
             choose_reward(state)
 
@@ -1002,6 +1032,23 @@ def presentation_settings_menu():
         save_settings(animator.current_settings())
 
 
+def browse_styles():
+    """The codex: every style, filtered by rarity."""
+    groups = style_data.styles_by_rarity()
+    while True:
+        labels = [
+            f"{'★' * style_data.RARITIES[r]['tier']} {style_data.RARITIES[r]['label']} "
+            f"({len(groups[r])})"
+            for r in style_data.RARITY_ORDER
+        ]
+        picked = port.select("Martial arts codex — which tier?", labels + ["Back"])
+        if picked is None or picked == "Back":
+            return
+        rarity = style_data.RARITY_ORDER[labels.index(picked)]
+        for key in groups[rarity]:
+            console.print(style_card(key))
+
+
 def run_game():
     """Show the start screen and keep offering full runs until the player quits."""
     animator.configure(load_settings())
@@ -1013,8 +1060,8 @@ def run_game():
             "\nEnter the Ashen Province?",
             choices=[
                 "Begin the run",
+                "Browse the 111 martial arts",
                 "Presentation settings",
-                "Unlearn boss techniques",
                 "Quit",
             ]
         )
@@ -1023,11 +1070,8 @@ def run_game():
             presentation_settings_menu()
             continue
 
-        if choice == "Unlearn boss techniques":
-            save_unlocked_stances(set())
-            console.print(
-                "[yellow]All learned mini-boss fighting styles have been unlearned.[/yellow]"
-            )
+        if choice == "Browse the 111 martial arts":
+            browse_styles()
             continue
 
         if choice != "Begin the run":
@@ -1036,21 +1080,22 @@ def run_game():
         break
 
     while True:
-        stance = choose_stance()
-        if stance is None:
+        style_key = choose_starting_style()
+        if style_key is None:
             console.print("[dim]You step back from the gate.[/dim]")
             return
 
-        state = RunState(stance)
+        state = RunState(style=style_key)
+        info = style_data.describe(style_key)
         console.print()
         animator.separator(console, "─", "cyan")
         animator.type_line(
             console,
-            f"You settle into {STANCES[stance]['label']}.",
-            "bold white",
+            f"You take up {info['name']}.",
+            f"bold {info['rarity_color']}",
             slow=True,
         )
-        animator.type_line(console, STANCES[stance]["passive"], "dim")
+        animator.type_line(console, f"✦ {info['art']} — {info['signature_text']}", "dim")
         animator.separator(console, "─", "cyan")
 
         outcome = play_run(state)

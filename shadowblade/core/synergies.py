@@ -6,40 +6,74 @@ and compatibility checks can be tested headlessly and reused in any frontend.
 
 WEAPONS = {
     "kage": {
+        "family": "sword",
         "name": "KAGE — The Shadow Blade",
         "description": "Your balanced ancestral katana. Adapts cleanly to every stance.",
         "speed": "Balanced",
         "range": "Medium",
     },
     "ash_gate_katana": {
+        "family": "sword",
         "name": "Ash Gate Katana",
         "description": "Forged at the Ash Gate. Dash Slash deals +2 damage.",
         "speed": "Fast",
         "range": "Medium",
     },
     "tidebound_tachi": {
+        "family": "sword",
         "name": "Tidebound Tachi",
         "description": "Curved Mistveil blade. Iaido from an opening deals +2 damage.",
         "speed": "Medium",
         "range": "Long",
     },
     "dual_blades": {
+        "family": "dual",
         "name": "Dual Blades",
         "description": "Twin short blades built for rapid counters and relentless follow-ups.",
         "speed": "Very Fast",
         "range": "Short",
     },
     "nodachi": {
+        "family": "greatblade",
         "name": "Nodachi",
         "description": "A massive field blade with crushing reach and high commitment.",
         "speed": "Slow",
         "range": "Very Long",
     },
     "kusarigama": {
+        "family": "chain",
         "name": "Kusarigama",
         "description": "Chain-sickle for low sweeps, entanglement, and deceptive feints.",
         "speed": "Fast",
         "range": "Variable",
+    },
+    "fists": {
+        "family": "fist",
+        "name": "Bare Hands",
+        "description": "Conditioned fists, palms, elbows and knees. Never disarmed.",
+        "speed": "Very Fast",
+        "range": "Short",
+    },
+    "dao": {
+        "family": "saber",
+        "name": "Broad Dao Saber",
+        "description": "A single-edged saber built for heavy, sweeping chops.",
+        "speed": "Medium",
+        "range": "Medium",
+    },
+    "spear": {
+        "family": "spear",
+        "name": "War Spear",
+        "description": "The king of weapons. Reach first, everything else second.",
+        "speed": "Medium",
+        "range": "Long",
+    },
+    "staff": {
+        "family": "staff",
+        "name": "Iron-Capped Staff",
+        "description": "Six feet of hardwood. Both ends hit.",
+        "speed": "Fast",
+        "range": "Long",
     },
 }
 
@@ -50,11 +84,21 @@ WEAPON_ORDER = [
     "dual_blades",
     "nodachi",
     "kusarigama",
+    "fists",
+    "dao",
+    "spear",
+    "staff",
 ]
 
 # Central weapon-stance compatibility matrix.
 # Incompatible combinations can still be equipped, but receive NO synergy bonus.
+# Style weapons (fists, dao, spear, staff) have no stance movesets: the
+# martial arts style itself (styles.py) carries their flavour and bonuses.
 WEAPON_STANCE_COMPATIBILITY = {
+    "fists": set(),
+    "dao": set(),
+    "spear": set(),
+    "staff": set(),
     "kage": {
         "Chudan", "Jodan", "Gedan", "Hasso",
         "Gogan", "Kagero", "Mizukage", "Kagebushi",
@@ -186,6 +230,10 @@ WEAPON_STANCE_SYNERGIES = {
         "iaido_opening_bonus": 2,
     },
 }
+
+
+def weapon_family(weapon_key):
+    return WEAPONS.get(weapon_key, {}).get("family", "sword")
 
 
 def is_compatible(weapon_key, stance_key):

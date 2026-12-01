@@ -1,0 +1,1624 @@
+{
+  "BOSS_WEIGHTS": {
+    "rare": 28,
+    "epic": 40,
+    "legendary": 26,
+    "demon_king": 3,
+    "asura": 3
+  },
+  "CLASSES": {
+    "tank": {
+      "label": "Tank",
+      "icon": "🛡",
+      "summary": "Soaks blows, never breaks, outlasts everyone.",
+      "base_stance": [
+        "Gedan",
+        "Gogan"
+      ],
+      "mods": {
+        "hp": 3,
+        "guard": 1,
+        "poise": 3,
+        "dash": -1,
+        "tempo": -1
+      },
+      "stats": [
+        "strength",
+        "spirit"
+      ]
+    },
+    "bruiser": {
+      "label": "Heavy Hitter",
+      "icon": "🔨",
+      "summary": "Slow, committed, devastating. Every blow cracks guards.",
+      "base_stance": [
+        "Jodan",
+        "Gogan"
+      ],
+      "mods": {
+        "hp": 2,
+        "heavy": 3,
+        "posture": 1,
+        "tempo": -1
+      },
+      "stats": [
+        "strength"
+      ]
+    },
+    "duelist": {
+      "label": "Duelist",
+      "icon": "⚔",
+      "summary": "Pure damage. Clean, fast, no wasted motion.",
+      "base_stance": [
+        "Chudan",
+        "Hasso"
+      ],
+      "mods": {
+        "attack": 1,
+        "counter": 1
+      },
+      "stats": [
+        "strength",
+        "perception"
+      ]
+    },
+    "speedster": {
+      "label": "Speedster",
+      "icon": "⚡",
+      "summary": "Gone before he swings. Fragile, but untouchable.",
+      "base_stance": [
+        "Kagero",
+        "Kagero"
+      ],
+      "mods": {
+        "hp": -1,
+        "attack": 1,
+        "dash": 2,
+        "evasion": 2,
+        "tempo": 1
+      },
+      "stats": [
+        "perception"
+      ]
+    },
+    "counter": {
+      "label": "Counter Master",
+      "icon": "↺",
+      "summary": "Lets him attack. Makes him regret it.",
+      "base_stance": [
+        "Hasso",
+        "Mizukage"
+      ],
+      "mods": {
+        "counter": 3,
+        "qi": 1,
+        "posture": 1
+      },
+      "stats": [
+        "perception",
+        "spirit"
+      ]
+    },
+    "trickster": {
+      "label": "Trickster",
+      "icon": "🎭",
+      "summary": "Feints, lies and broken rhythm.",
+      "base_stance": [
+        "Kagebushi",
+        "Kagebushi"
+      ],
+      "mods": {
+        "posture": 1,
+        "read": 1
+      },
+      "stats": [
+        "perception"
+      ]
+    },
+    "qi_master": {
+      "label": "Qi Master",
+      "icon": "☯",
+      "summary": "Internal energy first, blade second.",
+      "base_stance": [
+        "Mizukage",
+        "Mizukage"
+      ],
+      "mods": {
+        "qi": 3,
+        "surge": 2,
+        "attack": 1
+      },
+      "stats": [
+        "spirit"
+      ]
+    }
+  },
+  "CLASS_ORDER": [
+    "tank",
+    "bruiser",
+    "duelist",
+    "speedster",
+    "counter",
+    "trickster",
+    "qi_master"
+  ],
+  "DEFAULT_STYLE": "basic_swordsmanship",
+  "MINIBOSS_WEIGHTS": {
+    "uncommon": 30,
+    "rare": 40,
+    "epic": 21,
+    "legendary": 8,
+    "demon_king": 0.5,
+    "asura": 0.5
+  },
+  "RARITIES": {
+    "common": {
+      "label": "Common",
+      "tier": 1,
+      "color": "white",
+      "power": 1,
+      "stat_points": 0,
+      "hp": 0,
+      "attack": 0
+    },
+    "uncommon": {
+      "label": "Uncommon",
+      "tier": 2,
+      "color": "green",
+      "power": 1,
+      "stat_points": 1,
+      "hp": 1,
+      "attack": 0
+    },
+    "rare": {
+      "label": "Rare",
+      "tier": 3,
+      "color": "dodger_blue1",
+      "power": 2,
+      "stat_points": 2,
+      "hp": 2,
+      "attack": 0
+    },
+    "epic": {
+      "label": "Epic",
+      "tier": 4,
+      "color": "medium_purple1",
+      "power": 2,
+      "stat_points": 3,
+      "hp": 3,
+      "attack": 1
+    },
+    "legendary": {
+      "label": "Legendary",
+      "tier": 5,
+      "color": "gold1",
+      "power": 3,
+      "stat_points": 4,
+      "hp": 4,
+      "attack": 1
+    },
+    "demon_king": {
+      "label": "DEMON KING",
+      "tier": 6,
+      "color": "bold red",
+      "power": 4,
+      "stat_points": 5,
+      "hp": 5,
+      "attack": 2
+    },
+    "asura": {
+      "label": "ASURA",
+      "tier": 6,
+      "color": "bold magenta",
+      "power": 4,
+      "stat_points": 5,
+      "hp": 5,
+      "attack": 2
+    }
+  },
+  "RARITY_ORDER": [
+    "common",
+    "uncommon",
+    "rare",
+    "epic",
+    "legendary",
+    "demon_king",
+    "asura"
+  ],
+  "SIGNATURES": {
+    "bloom": "Every 3rd hit that lands blooms for +{b} damage.",
+    "iron_body": "The first {p} blows each duel deal {p} less damage.",
+    "rage": "Below half HP, your hits deal +{n} damage.",
+    "drain": "Counters and Executions heal {p} HP.",
+    "flow": "Clean parries restore +1 extra qi. Qi Surge deals +{p} more.",
+    "crusher": "Heavy Blows and counters deal +{b} posture damage.",
+    "first_strike": "You open every duel with the initiative and {n} posture damage on him.",
+    "clash_master": "You never lose a tied clash. Clash wins deal +{n} damage.",
+    "insight": "You read clues as if your Perception were {p} higher.",
+    "momentum": "Each hit in an unbroken offence chain adds +1 damage (max +{n}).",
+    "counter_storm": "Parry counters deal +{p} damage and break +1 more posture.",
+    "fortress": "+{b} max posture, and your posture recovers 2 per calm turn.",
+    "shadow_feint": "Feints that open him also cut for {n} damage.",
+    "dominion": "Every hit deals +{p} damage and his posture bar is a third shorter. You take +1 damage from everything.",
+    "asura_frenzy": "Every wound you take adds +1 damage to your hits (max +{c}). Executions heal {p} HP."
+  },
+  "START_WEIGHTS": {
+    "common": 46,
+    "uncommon": 30,
+    "rare": 15,
+    "epic": 6.5,
+    "legendary": 2.0,
+    "demon_king": 0.25,
+    "asura": 0.25
+  },
+  "STYLES": {
+    "street_boxing": {
+      "key": "street_boxing",
+      "name": "Street Boxing",
+      "origin": "Back-alley fight rings",
+      "rarity": "common",
+      "class": "duelist",
+      "weapon": "fist",
+      "signature": "momentum",
+      "art": "One-Two Combination",
+      "tagline": "Jab, cross, and never let him breathe."
+    },
+    "shotokan_karate": {
+      "key": "shotokan_karate",
+      "name": "Shotokan Karate",
+      "origin": "Okinawa to Tokyo",
+      "rarity": "common",
+      "class": "duelist",
+      "weapon": "fist",
+      "signature": "crusher",
+      "art": "Reverse Punch",
+      "tagline": "Deep stances and a single decisive line."
+    },
+    "amateur_wrestling": {
+      "key": "amateur_wrestling",
+      "name": "Amateur Wrestling",
+      "origin": "School mats",
+      "rarity": "common",
+      "class": "tank",
+      "weapon": "fist",
+      "signature": "iron_body",
+      "art": "Sprawl and Grind",
+      "tagline": "Low base, heavy hips, impossible to move."
+    },
+    "kickboxing": {
+      "key": "kickboxing",
+      "name": "Kickboxing",
+      "origin": "Ring sport",
+      "rarity": "common",
+      "class": "duelist",
+      "weapon": "fist",
+      "signature": "momentum",
+      "art": "Low-Kick Chain",
+      "tagline": "Hands set it up, shins end it."
+    },
+    "tavern_brawling": {
+      "key": "tavern_brawling",
+      "name": "Tavern Brawling",
+      "origin": "Every harbour inn",
+      "rarity": "common",
+      "class": "bruiser",
+      "weapon": "fist",
+      "signature": "rage",
+      "art": "Bottle-Breaker Haymaker",
+      "tagline": "Ugly, wild, and surprisingly effective."
+    },
+    "militia_spear_drill": {
+      "key": "militia_spear_drill",
+      "name": "Militia Spear Drill",
+      "origin": "Village levies",
+      "rarity": "common",
+      "class": "tank",
+      "weapon": "spear",
+      "signature": "fortress",
+      "art": "Hold the Line",
+      "tagline": "Point forward, feet planted, nobody passes."
+    },
+    "village_staff": {
+      "key": "village_staff",
+      "name": "Village Staff",
+      "origin": "Farm roads",
+      "rarity": "common",
+      "class": "counter",
+      "weapon": "staff",
+      "signature": "counter_storm",
+      "art": "Turning Pole",
+      "tagline": "A walking stick that remembers every bandit."
+    },
+    "bandit_saber": {
+      "key": "bandit_saber",
+      "name": "Bandit Saber",
+      "origin": "Mountain hideouts",
+      "rarity": "common",
+      "class": "bruiser",
+      "weapon": "saber",
+      "signature": "rage",
+      "art": "Desperate Chop",
+      "tagline": "Swing first, ask questions never."
+    },
+    "basic_swordsmanship": {
+      "key": "basic_swordsmanship",
+      "name": "Basic Swordsmanship",
+      "origin": "Any dojo's first year",
+      "rarity": "common",
+      "class": "duelist",
+      "weapon": "sword",
+      "signature": "bloom",
+      "art": "Thousand Practice Cuts",
+      "tagline": "Ten thousand repetitions of the same cut."
+    },
+    "wooden_sword_drill": {
+      "key": "wooden_sword_drill",
+      "name": "Wooden Sword Drill",
+      "origin": "Temple courtyards",
+      "rarity": "common",
+      "class": "counter",
+      "weapon": "sword",
+      "signature": "counter_storm",
+      "art": "Bokken Parry",
+      "tagline": "Taught with bruises, kept forever."
+    },
+    "knife_fighting": {
+      "key": "knife_fighting",
+      "name": "Hunter's Knife Fighting",
+      "origin": "Forest trappers",
+      "rarity": "common",
+      "class": "speedster",
+      "weapon": "dual",
+      "signature": "momentum",
+      "art": "Skinning Flurry",
+      "tagline": "Close, fast, and very personal."
+    },
+    "rope_dart": {
+      "key": "rope_dart",
+      "name": "Rope Dart",
+      "origin": "Travelling performers",
+      "rarity": "common",
+      "class": "trickster",
+      "weapon": "chain",
+      "signature": "shadow_feint",
+      "art": "Whirling Dart",
+      "tagline": "Spinning steel on a cord, never where you look."
+    },
+    "broom_staff": {
+      "key": "broom_staff",
+      "name": "Temple Sweeper's Broom",
+      "origin": "Monastery chores",
+      "rarity": "common",
+      "class": "counter",
+      "weapon": "staff",
+      "signature": "flow",
+      "art": "Sweeping the Dust",
+      "tagline": "Ten years of sweeping, one day of fighting."
+    },
+    "iron_shirt_basics": {
+      "key": "iron_shirt_basics",
+      "name": "Iron Shirt Basics",
+      "origin": "Wandering strongmen",
+      "rarity": "common",
+      "class": "tank",
+      "weapon": "fist",
+      "signature": "iron_body",
+      "art": "Bronze Skin",
+      "tagline": "Breathe in, tense up, take the hit."
+    },
+    "horse_stance": {
+      "key": "horse_stance",
+      "name": "Horse Stance Endurance",
+      "origin": "Kung fu schools",
+      "rarity": "common",
+      "class": "tank",
+      "weapon": "fist",
+      "signature": "fortress",
+      "art": "Rooted Horse",
+      "tagline": "Three hours a day of standing still."
+    },
+    "breath_counting": {
+      "key": "breath_counting",
+      "name": "Breath-Counting Fist",
+      "origin": "Hermit huts",
+      "rarity": "common",
+      "class": "qi_master",
+      "weapon": "fist",
+      "signature": "flow",
+      "art": "Ten Breaths",
+      "tagline": "Count, breathe, strike on the out-breath."
+    },
+    "third_rate_sword": {
+      "key": "third_rate_sword",
+      "name": "Third-Rate Sect Sword",
+      "origin": "A forgotten sect",
+      "rarity": "common",
+      "class": "duelist",
+      "weapon": "sword",
+      "signature": "bloom",
+      "art": "Rotating Blossom Cut",
+      "tagline": "Nobody fears it. That's the advantage."
+    },
+    "wanderer_sword": {
+      "key": "wanderer_sword",
+      "name": "Wandering Swordsman Basics",
+      "origin": "The open road",
+      "rarity": "common",
+      "class": "speedster",
+      "weapon": "sword",
+      "signature": "first_strike",
+      "art": "Road-Dust Draw",
+      "tagline": "Draw before the stranger finishes speaking."
+    },
+    "pugilism": {
+      "key": "pugilism",
+      "name": "Classic Pugilism",
+      "origin": "Gentlemen's clubs",
+      "rarity": "common",
+      "class": "counter",
+      "weapon": "fist",
+      "signature": "counter_storm",
+      "art": "Slip and Counter",
+      "tagline": "Upright guard, sharp counters, good manners."
+    },
+    "shuai_jiao": {
+      "key": "shuai_jiao",
+      "name": "Shuai Jiao",
+      "origin": "Northern fairgrounds",
+      "rarity": "common",
+      "class": "tank",
+      "weapon": "fist",
+      "signature": "crusher",
+      "art": "Jacket Throw",
+      "tagline": "Grab the collar and plant him in the dirt."
+    },
+    "prizefighting": {
+      "key": "prizefighting",
+      "name": "Bare-Knuckle Prizefighting",
+      "origin": "Riverside pits",
+      "rarity": "common",
+      "class": "bruiser",
+      "weapon": "fist",
+      "signature": "rage",
+      "art": "Last-Round Haymaker",
+      "tagline": "No gloves, no rules, no backing down."
+    },
+    "flail_swing": {
+      "key": "flail_swing",
+      "name": "Farmhand Flail",
+      "origin": "Threshing floors",
+      "rarity": "common",
+      "class": "bruiser",
+      "weapon": "chain",
+      "signature": "crusher",
+      "art": "Threshing Swing",
+      "tagline": "Harvest tool turned skull-cracker."
+    },
+    "escort_saber": {
+      "key": "escort_saber",
+      "name": "Escort Agency Saber",
+      "origin": "Caravan guards",
+      "rarity": "common",
+      "class": "tank",
+      "weapon": "saber",
+      "signature": "fortress",
+      "art": "Wagon Guard",
+      "tagline": "Protect the cargo, protect yourself."
+    },
+    "drunken_brawler": {
+      "key": "drunken_brawler",
+      "name": "Drunken Brawler",
+      "origin": "Wine-house floors",
+      "rarity": "common",
+      "class": "trickster",
+      "weapon": "fist",
+      "signature": "shadow_feint",
+      "art": "Stumbling Hook",
+      "tagline": "Not actually drunk. Probably."
+    },
+    "sword_dance": {
+      "key": "sword_dance",
+      "name": "Festival Sword Dance",
+      "origin": "Spring festivals",
+      "rarity": "common",
+      "class": "trickster",
+      "weapon": "sword",
+      "signature": "shadow_feint",
+      "art": "Ribbon Turn",
+      "tagline": "Pretty enough to distract, sharp enough to kill."
+    },
+    "shadowboxing": {
+      "key": "shadowboxing",
+      "name": "Shadowboxing Feints",
+      "origin": "Lonely training yards",
+      "rarity": "common",
+      "class": "trickster",
+      "weapon": "fist",
+      "signature": "insight",
+      "art": "Ghost Opponent",
+      "tagline": "You've fought this fight a thousand times alone."
+    },
+    "stone_palm": {
+      "key": "stone_palm",
+      "name": "Stone-Breaking Palm",
+      "origin": "Quarry workers",
+      "rarity": "common",
+      "class": "bruiser",
+      "weapon": "fist",
+      "signature": "crusher",
+      "art": "Bricks to Dust",
+      "tagline": "Conditioned palms, broken bricks, broken guards."
+    },
+    "spear_wall": {
+      "key": "spear_wall",
+      "name": "Gate Guard Spear Wall",
+      "origin": "City gates",
+      "rarity": "common",
+      "class": "tank",
+      "weapon": "spear",
+      "signature": "iron_body",
+      "art": "Bristling Gate",
+      "tagline": "Nobody gets through the gate on your watch."
+    },
+    "courier_legs": {
+      "key": "courier_legs",
+      "name": "Courier's Running Legs",
+      "origin": "Imperial relay posts",
+      "rarity": "common",
+      "class": "speedster",
+      "weapon": "fist",
+      "signature": "first_strike",
+      "art": "Relay Sprint",
+      "tagline": "Forty miles a day. Your legs are weapons."
+    },
+    "luohan_fist": {
+      "key": "luohan_fist",
+      "name": "Luohan Fist",
+      "origin": "Shaolin outer courtyard",
+      "rarity": "common",
+      "class": "duelist",
+      "weapon": "fist",
+      "signature": "flow",
+      "art": "Arhat's Strike",
+      "tagline": "The first fist every Shaolin novice learns."
+    },
+    "muay_thai": {
+      "key": "muay_thai",
+      "name": "Muay Thai",
+      "origin": "Siam",
+      "rarity": "uncommon",
+      "class": "bruiser",
+      "weapon": "fist",
+      "signature": "crusher",
+      "art": "Art of Eight Limbs",
+      "tagline": "Fists, elbows, knees, shins. Eight weapons."
+    },
+    "taekwondo": {
+      "key": "taekwondo",
+      "name": "Taekwondo",
+      "origin": "Korea",
+      "rarity": "uncommon",
+      "class": "speedster",
+      "weapon": "fist",
+      "signature": "momentum",
+      "art": "Tornado Kick",
+      "tagline": "Feet faster than his hands."
+    },
+    "judo": {
+      "key": "judo",
+      "name": "Judo",
+      "origin": "Kodokan, Japan",
+      "rarity": "uncommon",
+      "class": "counter",
+      "weapon": "fist",
+      "signature": "counter_storm",
+      "art": "Seoi Nage",
+      "tagline": "Use his force. Put him on the floor."
+    },
+    "aikido": {
+      "key": "aikido",
+      "name": "Aikido",
+      "origin": "Japan",
+      "rarity": "uncommon",
+      "class": "counter",
+      "weapon": "fist",
+      "signature": "flow",
+      "art": "Blending Wrist Lock",
+      "tagline": "Never meet force. Redirect it."
+    },
+    "capoeira": {
+      "key": "capoeira",
+      "name": "Capoeira",
+      "origin": "Brazil",
+      "rarity": "uncommon",
+      "class": "trickster",
+      "weapon": "fist",
+      "signature": "shadow_feint",
+      "art": "Ginga Rhythm",
+      "tagline": "Dance, sway, and kick from nowhere."
+    },
+    "savate": {
+      "key": "savate",
+      "name": "Savate",
+      "origin": "French docks",
+      "rarity": "uncommon",
+      "class": "speedster",
+      "weapon": "fist",
+      "signature": "momentum",
+      "art": "Fouetté Whip Kick",
+      "tagline": "Boots like rapiers."
+    },
+    "kendo": {
+      "key": "kendo",
+      "name": "Kendo",
+      "origin": "Japan",
+      "rarity": "uncommon",
+      "class": "duelist",
+      "weapon": "sword",
+      "signature": "first_strike",
+      "art": "Men Strike Kiai",
+      "tagline": "One shout, one strike, one point."
+    },
+    "kenjutsu": {
+      "key": "kenjutsu",
+      "name": "Kenjutsu",
+      "origin": "Samurai schools",
+      "rarity": "uncommon",
+      "class": "duelist",
+      "weapon": "sword",
+      "signature": "bloom",
+      "art": "Kesa-Giri",
+      "tagline": "The diagonal cut that ended wars."
+    },
+    "bojutsu": {
+      "key": "bojutsu",
+      "name": "Bojutsu",
+      "origin": "Okinawa",
+      "rarity": "uncommon",
+      "class": "counter",
+      "weapon": "staff",
+      "signature": "counter_storm",
+      "art": "Six-Foot Reversal",
+      "tagline": "Both ends of the staff are dangerous."
+    },
+    "sojutsu": {
+      "key": "sojutsu",
+      "name": "Sojutsu",
+      "origin": "Samurai spearmen",
+      "rarity": "uncommon",
+      "class": "duelist",
+      "weapon": "spear",
+      "signature": "first_strike",
+      "art": "Thrusting Dragon",
+      "tagline": "Reach him before he reaches you."
+    },
+    "systema": {
+      "key": "systema",
+      "name": "Systema",
+      "origin": "Northern forests",
+      "rarity": "uncommon",
+      "class": "qi_master",
+      "weapon": "fist",
+      "signature": "flow",
+      "art": "Breath-Led Strikes",
+      "tagline": "Relaxed body, breath first, strike through."
+    },
+    "long_fist": {
+      "key": "long_fist",
+      "name": "Shaolin Long Fist",
+      "origin": "Shaolin Temple",
+      "rarity": "uncommon",
+      "class": "duelist",
+      "weapon": "fist",
+      "signature": "momentum",
+      "art": "Extended Arm Barrage",
+      "tagline": "Long reach, big steps, nonstop."
+    },
+    "pankration": {
+      "key": "pankration",
+      "name": "Pankration",
+      "origin": "Ancient Olympia",
+      "rarity": "uncommon",
+      "class": "bruiser",
+      "weapon": "fist",
+      "signature": "rage",
+      "art": "Olympic Strangle",
+      "tagline": "Everything allowed except biting."
+    },
+    "glima": {
+      "key": "glima",
+      "name": "Glima",
+      "origin": "The northern isles",
+      "rarity": "uncommon",
+      "class": "tank",
+      "weapon": "fist",
+      "signature": "iron_body",
+      "art": "Belt-Hold Throw",
+      "tagline": "Upright wrestling of the sea-raiders."
+    },
+    "catch_wrestling": {
+      "key": "catch_wrestling",
+      "name": "Catch Wrestling",
+      "origin": "Carnival tents",
+      "rarity": "uncommon",
+      "class": "tank",
+      "weapon": "fist",
+      "signature": "crusher",
+      "art": "Hooker's Twist",
+      "tagline": "Catch anything you can. Break it."
+    },
+    "shorinji_kempo": {
+      "key": "shorinji_kempo",
+      "name": "Shorinji Kempo",
+      "origin": "Japan",
+      "rarity": "uncommon",
+      "class": "counter",
+      "weapon": "fist",
+      "signature": "counter_storm",
+      "art": "Defence-First Fist",
+      "tagline": "Defend first, counter always."
+    },
+    "ninjutsu": {
+      "key": "ninjutsu",
+      "name": "Ninjutsu",
+      "origin": "Iga and Koga",
+      "rarity": "uncommon",
+      "class": "trickster",
+      "weapon": "dual",
+      "signature": "shadow_feint",
+      "art": "Vanishing Step",
+      "tagline": "If he sees you coming, you've already failed."
+    },
+    "gatka": {
+      "key": "gatka",
+      "name": "Gatka",
+      "origin": "Punjab",
+      "rarity": "uncommon",
+      "class": "speedster",
+      "weapon": "saber",
+      "signature": "momentum",
+      "art": "Spinning Saber Guard",
+      "tagline": "Blades in constant rotation."
+    },
+    "longsword": {
+      "key": "longsword",
+      "name": "Longsword Fencing",
+      "origin": "Old European fight books",
+      "rarity": "uncommon",
+      "class": "duelist",
+      "weapon": "greatblade",
+      "signature": "clash_master",
+      "art": "Zornhau Wrath Strike",
+      "tagline": "Bind, wind, and win the centre."
+    },
+    "rapier": {
+      "key": "rapier",
+      "name": "Rapier Fencing",
+      "origin": "Fencing halls",
+      "rarity": "uncommon",
+      "class": "speedster",
+      "weapon": "sword",
+      "signature": "insight",
+      "art": "Measure and Lunge",
+      "tagline": "Distance, timing, a single point."
+    },
+    "willow_saber": {
+      "key": "willow_saber",
+      "name": "Willow-Leaf Saber",
+      "origin": "Southern militias",
+      "rarity": "uncommon",
+      "class": "duelist",
+      "weapon": "saber",
+      "signature": "bloom",
+      "art": "Wrapping Head Cut",
+      "tagline": "A curved blade that never stops moving."
+    },
+    "old_jujutsu": {
+      "key": "old_jujutsu",
+      "name": "Battlefield Jujutsu",
+      "origin": "Armoured samurai",
+      "rarity": "uncommon",
+      "class": "tank",
+      "weapon": "fist",
+      "signature": "clash_master",
+      "art": "Armoured Throw",
+      "tagline": "Unarmed killing for men in armour."
+    },
+    "kobudo": {
+      "key": "kobudo",
+      "name": "Kobudo Tonfa",
+      "origin": "Okinawan farmers",
+      "rarity": "uncommon",
+      "class": "counter",
+      "weapon": "dual",
+      "signature": "counter_storm",
+      "art": "Spinning Tonfa Block",
+      "tagline": "Tools of the field, perfected."
+    },
+    "iron_chain_whip": {
+      "key": "iron_chain_whip",
+      "name": "Nine-Section Whip",
+      "origin": "Northern kung fu",
+      "rarity": "uncommon",
+      "class": "trickster",
+      "weapon": "chain",
+      "signature": "shadow_feint",
+      "art": "Coiling Dragon Lash",
+      "tagline": "A steel snake that strikes around guards."
+    },
+    "hwarang": {
+      "key": "hwarang",
+      "name": "Hwarang Sword",
+      "origin": "Silla knights",
+      "rarity": "uncommon",
+      "class": "qi_master",
+      "weapon": "sword",
+      "signature": "flow",
+      "art": "Flower Knight's Cut",
+      "tagline": "Poetry, honour and a very sharp sword."
+    },
+    "wing_chun": {
+      "key": "wing_chun",
+      "name": "Wing Chun",
+      "origin": "Foshan",
+      "rarity": "rare",
+      "class": "counter",
+      "weapon": "fist",
+      "signature": "momentum",
+      "art": "Chain Punch",
+      "tagline": "Centreline, simultaneous block and strike, endless chain punches."
+    },
+    "baguazhang": {
+      "key": "baguazhang",
+      "name": "Baguazhang",
+      "origin": "Beijing",
+      "rarity": "rare",
+      "class": "speedster",
+      "weapon": "fist",
+      "signature": "insight",
+      "art": "Circle Walking",
+      "tagline": "Walk the circle; he never finds your front."
+    },
+    "xingyiquan": {
+      "key": "xingyiquan",
+      "name": "Xingyiquan",
+      "origin": "Shanxi",
+      "rarity": "rare",
+      "class": "bruiser",
+      "weapon": "fist",
+      "signature": "first_strike",
+      "art": "Crushing Fist",
+      "tagline": "Straight in, straight through. Like a falling axe."
+    },
+    "chen_taiji": {
+      "key": "chen_taiji",
+      "name": "Chen Taijiquan",
+      "origin": "Chen Village",
+      "rarity": "rare",
+      "class": "qi_master",
+      "weapon": "fist",
+      "signature": "flow",
+      "art": "Silk-Reeling Burst",
+      "tagline": "Slow as silk, then a sudden explosion."
+    },
+    "hung_gar": {
+      "key": "hung_gar",
+      "name": "Hung Gar Tiger-Crane",
+      "origin": "Guangdong",
+      "rarity": "rare",
+      "class": "tank",
+      "weapon": "fist",
+      "signature": "fortress",
+      "art": "Iron Wire Form",
+      "tagline": "Tiger's power, crane's precision, iron bridges."
+    },
+    "choy_li_fut": {
+      "key": "choy_li_fut",
+      "name": "Choy Li Fut",
+      "origin": "Guangdong",
+      "rarity": "rare",
+      "class": "bruiser",
+      "weapon": "fist",
+      "signature": "momentum",
+      "art": "Swinging Hammer Fist",
+      "tagline": "Wide swinging arms like windmill blades."
+    },
+    "praying_mantis": {
+      "key": "praying_mantis",
+      "name": "Praying Mantis Fist",
+      "origin": "Shandong",
+      "rarity": "rare",
+      "class": "speedster",
+      "weapon": "fist",
+      "signature": "bloom",
+      "art": "Mantis Hook Hands",
+      "tagline": "Hook, trap, strike in the same instant."
+    },
+    "eagle_claw": {
+      "key": "eagle_claw",
+      "name": "Eagle Claw",
+      "origin": "Northern Shaolin",
+      "rarity": "rare",
+      "class": "counter",
+      "weapon": "fist",
+      "signature": "crusher",
+      "art": "Seizing the Joint",
+      "tagline": "Grip, twist, tear."
+    },
+    "monkey_fist": {
+      "key": "monkey_fist",
+      "name": "Monkey Fist",
+      "origin": "Mountain hermits",
+      "rarity": "rare",
+      "class": "trickster",
+      "weapon": "fist",
+      "signature": "shadow_feint",
+      "art": "Stolen Peach",
+      "tagline": "Chaotic, low, mocking, and very fast."
+    },
+    "snake_fist": {
+      "key": "snake_fist",
+      "name": "Snake Fist",
+      "origin": "Southern temples",
+      "rarity": "rare",
+      "class": "speedster",
+      "weapon": "fist",
+      "signature": "insight",
+      "art": "Striking Viper Fingers",
+      "tagline": "Soft body, venomous fingertips."
+    },
+    "crane_style": {
+      "key": "crane_style",
+      "name": "White Crane",
+      "origin": "Fujian",
+      "rarity": "rare",
+      "class": "counter",
+      "weapon": "fist",
+      "signature": "counter_storm",
+      "art": "Spreading Wings",
+      "tagline": "Balance on one leg, strike when he overcommits."
+    },
+    "kyokushin": {
+      "key": "kyokushin",
+      "name": "Kyokushin Karate",
+      "origin": "Tokyo",
+      "rarity": "rare",
+      "class": "tank",
+      "weapon": "fist",
+      "signature": "iron_body",
+      "art": "Hundred-Man Kumite",
+      "tagline": "Full contact. Take everything, give it back."
+    },
+    "bjj": {
+      "key": "bjj",
+      "name": "Brazilian Jiu-Jitsu",
+      "origin": "Rio de Janeiro",
+      "rarity": "rare",
+      "class": "counter",
+      "weapon": "fist",
+      "signature": "clash_master",
+      "art": "Guard Pull Reversal",
+      "tagline": "Every bad position is a trap for him."
+    },
+    "sambo": {
+      "key": "sambo",
+      "name": "Combat Sambo",
+      "origin": "Northern military",
+      "rarity": "rare",
+      "class": "bruiser",
+      "weapon": "fist",
+      "signature": "crusher",
+      "art": "Leg Lock Ambush",
+      "tagline": "Strikes, throws, and joint locks in one motion."
+    },
+    "silat": {
+      "key": "silat",
+      "name": "Pencak Silat",
+      "origin": "Malay archipelago",
+      "rarity": "rare",
+      "class": "trickster",
+      "weapon": "dual",
+      "signature": "shadow_feint",
+      "art": "Kerambit Spiral",
+      "tagline": "Flowing steps that end in a hooked blade."
+    },
+    "kali": {
+      "key": "kali",
+      "name": "Kali Double Sticks",
+      "origin": "Philippine islands",
+      "rarity": "rare",
+      "class": "speedster",
+      "weapon": "dual",
+      "signature": "momentum",
+      "art": "Sinawali Weave",
+      "tagline": "Two sticks, one endless rhythm."
+    },
+    "iaijutsu": {
+      "key": "iaijutsu",
+      "name": "Iaijutsu",
+      "origin": "Samurai draw schools",
+      "rarity": "rare",
+      "class": "duelist",
+      "weapon": "sword",
+      "signature": "first_strike",
+      "art": "Single Draw",
+      "tagline": "The fight ends on the draw."
+    },
+    "naginata": {
+      "key": "naginata",
+      "name": "Naginatajutsu",
+      "origin": "Temple warriors",
+      "rarity": "rare",
+      "class": "duelist",
+      "weapon": "spear",
+      "signature": "bloom",
+      "art": "Reaping Arc",
+      "tagline": "A sweeping polearm that cuts legs out."
+    },
+    "lethwei": {
+      "key": "lethwei",
+      "name": "Lethwei",
+      "origin": "Burma",
+      "rarity": "rare",
+      "class": "bruiser",
+      "weapon": "fist",
+      "signature": "rage",
+      "art": "Headbutt Finisher",
+      "tagline": "Nine limbs: the headbutt counts."
+    },
+    "hapkido": {
+      "key": "hapkido",
+      "name": "Hapkido",
+      "origin": "Korea",
+      "rarity": "rare",
+      "class": "counter",
+      "weapon": "fist",
+      "signature": "flow",
+      "art": "Circle of Harmony",
+      "tagline": "Circular deflections into crushing locks."
+    },
+    "sumo": {
+      "key": "sumo",
+      "name": "Sumo",
+      "origin": "The sacred ring",
+      "rarity": "rare",
+      "class": "tank",
+      "weapon": "fist",
+      "signature": "fortress",
+      "art": "Mountain Push",
+      "tagline": "Out of the ring or into the floor."
+    },
+    "bokator": {
+      "key": "bokator",
+      "name": "Bokator",
+      "origin": "Angkor",
+      "rarity": "rare",
+      "class": "duelist",
+      "weapon": "fist",
+      "signature": "crusher",
+      "art": "Lion Elbow",
+      "tagline": "Ancient battlefield art of elbows and knees."
+    },
+    "emei_sword": {
+      "key": "emei_sword",
+      "name": "Emei Golden Summit Sword",
+      "origin": "Emei Sect",
+      "rarity": "epic",
+      "class": "speedster",
+      "weapon": "sword",
+      "signature": "insight",
+      "art": "Golden Summit Flash",
+      "tagline": "Light as mountain mist, sharp as morning frost."
+    },
+    "kunlun_sword": {
+      "key": "kunlun_sword",
+      "name": "Kunlun Cloud-Treading Sword",
+      "origin": "Kunlun Sect",
+      "rarity": "epic",
+      "class": "speedster",
+      "weapon": "sword",
+      "signature": "first_strike",
+      "art": "Cloud-Treading Step",
+      "tagline": "Strike from above the clouds."
+    },
+    "tang_hands": {
+      "key": "tang_hands",
+      "name": "Tang Clan Thousand-Poison Hands",
+      "origin": "Sichuan Tang Clan",
+      "rarity": "epic",
+      "class": "trickster",
+      "weapon": "chain",
+      "signature": "shadow_feint",
+      "art": "Rain of Hidden Needles",
+      "tagline": "Every gesture hides a needle."
+    },
+    "peng_saber": {
+      "key": "peng_saber",
+      "name": "Peng Clan Tiger Saber",
+      "origin": "Hebei Peng Clan",
+      "rarity": "epic",
+      "class": "bruiser",
+      "weapon": "saber",
+      "signature": "rage",
+      "art": "Five-Tiger Breaking Saber",
+      "tagline": "Pure ferocity in saber form."
+    },
+    "two_heavens": {
+      "key": "two_heavens",
+      "name": "Two Heavens as One",
+      "origin": "The undefeated duelist's school",
+      "rarity": "epic",
+      "class": "duelist",
+      "weapon": "dual",
+      "signature": "clash_master",
+      "art": "Crossed-Blade Pin",
+      "tagline": "Two swords, one mind, no defeats."
+    },
+    "intercepting_fist": {
+      "key": "intercepting_fist",
+      "name": "Way of the Intercepting Fist",
+      "origin": "A legendary modern master",
+      "rarity": "epic",
+      "class": "counter",
+      "weapon": "fist",
+      "signature": "counter_storm",
+      "art": "Stop-Hit",
+      "tagline": "Hit him as his attack begins."
+    },
+    "muay_boran": {
+      "key": "muay_boran",
+      "name": "Muay Boran",
+      "origin": "Ancient Siam",
+      "rarity": "epic",
+      "class": "bruiser",
+      "weapon": "fist",
+      "signature": "crusher",
+      "art": "Elephant Knee",
+      "tagline": "The battlefield ancestor of Muay Thai."
+    },
+    "drunken_immortals": {
+      "key": "drunken_immortals",
+      "name": "Eight Drunken Immortals",
+      "origin": "Taoist legends",
+      "rarity": "epic",
+      "class": "trickster",
+      "weapon": "fist",
+      "signature": "insight",
+      "art": "Immortal Staggers",
+      "tagline": "Eight drunk gods, eight impossible angles."
+    },
+    "dragon_kung_fu": {
+      "key": "dragon_kung_fu",
+      "name": "Dragon Style",
+      "origin": "Southern Shaolin",
+      "rarity": "epic",
+      "class": "qi_master",
+      "weapon": "fist",
+      "signature": "flow",
+      "art": "Dragon Rises from the Sea",
+      "tagline": "Coiling power that surges like a tide."
+    },
+    "bajiquan": {
+      "key": "bajiquan",
+      "name": "Bajiquan Eight Extremes",
+      "origin": "Cangzhou",
+      "rarity": "epic",
+      "class": "bruiser",
+      "weapon": "fist",
+      "signature": "first_strike",
+      "art": "Iron Mountain Lean",
+      "tagline": "Explode into him at point blank. Shoulder first."
+    },
+    "kalaripayattu": {
+      "key": "kalaripayattu",
+      "name": "Kalaripayattu",
+      "origin": "Kerala",
+      "rarity": "epic",
+      "class": "speedster",
+      "weapon": "sword",
+      "signature": "momentum",
+      "art": "Urumi Coil Strike",
+      "tagline": "Oldest of all. Leaps, animal forms, flexible blades."
+    },
+    "flame_breath": {
+      "key": "flame_breath",
+      "name": "Flame-Breathing Swordsmanship",
+      "origin": "Demon-hunter corps",
+      "rarity": "epic",
+      "class": "duelist",
+      "weapon": "sword",
+      "signature": "bloom",
+      "art": "Ninth Form: Blazing Sun",
+      "tagline": "Breath like a furnace, a blade like a sunrise."
+    },
+    "severing_advance": {
+      "key": "severing_advance",
+      "name": "Severing Advance Style",
+      "origin": "Underground fight rings",
+      "rarity": "epic",
+      "class": "trickster",
+      "weapon": "fist",
+      "signature": "clash_master",
+      "art": "Iron Fortress Reversal",
+      "tagline": "An old school built to break champions."
+    },
+    "pendulum_roll": {
+      "key": "pendulum_roll",
+      "name": "Pendulum Roll Boxing",
+      "origin": "Prize-ring legends",
+      "rarity": "epic",
+      "class": "bruiser",
+      "weapon": "fist",
+      "signature": "momentum",
+      "art": "Infinity Weave",
+      "tagline": "Sway in a figure eight. Every swing a hook."
+    },
+    "seven_injuries": {
+      "key": "seven_injuries",
+      "name": "Kongtong Seven Injuries Fist",
+      "origin": "Kongtong Sect",
+      "rarity": "epic",
+      "class": "qi_master",
+      "weapon": "fist",
+      "signature": "rage",
+      "art": "Seven Wounds Fist",
+      "tagline": "Every punch hides seven kinds of inner force."
+    },
+    "dog_beating_staff": {
+      "key": "dog_beating_staff",
+      "name": "Dog-Beating Staff",
+      "origin": "The Beggar Sect",
+      "rarity": "epic",
+      "class": "counter",
+      "weapon": "staff",
+      "signature": "counter_storm",
+      "art": "Trip, Seal, Sweep",
+      "tagline": "Taught only to the Beggar Sect's chief."
+    },
+    "plum_blossom_sword": {
+      "key": "plum_blossom_sword",
+      "name": "Mount Hua Plum Blossom Sword",
+      "origin": "Mount Hua Sect",
+      "rarity": "legendary",
+      "class": "duelist",
+      "weapon": "sword",
+      "signature": "bloom",
+      "art": "Twenty-Four Plum Blossom Swords",
+      "tagline": "Blossoms open across the air. Every petal is a cut."
+    },
+    "diamond_body": {
+      "key": "diamond_body",
+      "name": "Shaolin Diamond Body",
+      "origin": "Shaolin Temple",
+      "rarity": "legendary",
+      "class": "tank",
+      "weapon": "fist",
+      "signature": "iron_body",
+      "art": "Vajra Indestructible Body",
+      "tagline": "Skin like diamond. Blades simply stop."
+    },
+    "taiji_sword": {
+      "key": "taiji_sword",
+      "name": "Wudang Taiji Sword",
+      "origin": "Wudang Sect",
+      "rarity": "legendary",
+      "class": "qi_master",
+      "weapon": "sword",
+      "signature": "flow",
+      "art": "Ten-Thousand Swords Return to One",
+      "tagline": "Softness overcomes hardness."
+    },
+    "dragon_subduing_palms": {
+      "key": "dragon_subduing_palms",
+      "name": "Eighteen Dragon-Subduing Palms",
+      "origin": "The Beggar Sect",
+      "rarity": "legendary",
+      "class": "bruiser",
+      "weapon": "fist",
+      "signature": "crusher",
+      "art": "Haughty Dragon Repents",
+      "tagline": "Palm strikes with the weight of a dragon."
+    },
+    "heavenly_emperor_sword": {
+      "key": "heavenly_emperor_sword",
+      "name": "Namgung Heavenly Emperor Sword",
+      "origin": "Namgung Clan",
+      "rarity": "legendary",
+      "class": "duelist",
+      "weapon": "greatblade",
+      "signature": "clash_master",
+      "art": "Emperor's Edict",
+      "tagline": "A sword that does not ask. It commands."
+    },
+    "nine_yang": {
+      "key": "nine_yang",
+      "name": "Nine Yang Divine Art",
+      "origin": "A lost scripture",
+      "rarity": "legendary",
+      "class": "qi_master",
+      "weapon": "fist",
+      "signature": "drain",
+      "art": "Endless Yang Fire",
+      "tagline": "Inner energy that never runs dry."
+    },
+    "sword_saint": {
+      "key": "sword_saint",
+      "name": "Sword Saint's Single Stroke",
+      "origin": "A nameless hermit",
+      "rarity": "legendary",
+      "class": "duelist",
+      "weapon": "sword",
+      "signature": "first_strike",
+      "art": "The Only Cut",
+      "tagline": "He drew once in forty years. Once was enough."
+    },
+    "thousand_hand_palm": {
+      "key": "thousand_hand_palm",
+      "name": "Thousand-Hand Buddha Palm",
+      "origin": "Shaolin Temple",
+      "rarity": "legendary",
+      "class": "counter",
+      "weapon": "fist",
+      "signature": "counter_storm",
+      "art": "Thousand Arms of Mercy",
+      "tagline": "Every strike answered by a thousand palms."
+    },
+    "flying_heaven_sword": {
+      "key": "flying_heaven_sword",
+      "name": "Flying Heaven God-Speed Sword",
+      "origin": "A secret lineage",
+      "rarity": "legendary",
+      "class": "speedster",
+      "weapon": "sword",
+      "signature": "momentum",
+      "art": "Nine-Headed Dragon Flash",
+      "tagline": "Nine strikes in the time of one breath."
+    },
+    "big_dipper_fist": {
+      "key": "big_dipper_fist",
+      "name": "Big Dipper Pressure-Point Fist",
+      "origin": "A doomed assassin clan",
+      "rarity": "legendary",
+      "class": "trickster",
+      "weapon": "fist",
+      "signature": "insight",
+      "art": "Seven-Star Death Points",
+      "tagline": "Touch the right points. He is already finished."
+    },
+    "heavenly_demon": {
+      "key": "heavenly_demon",
+      "name": "Heavenly Demon Divine Art",
+      "origin": "The Demonic Cult",
+      "rarity": "demon_king",
+      "class": "qi_master",
+      "weapon": "fist",
+      "signature": "dominion",
+      "art": "Heavenly Demon Descends",
+      "tagline": "Under heaven, only one stands above all."
+    },
+    "blood_demon_sword": {
+      "key": "blood_demon_sword",
+      "name": "Blood Demon Sword",
+      "origin": "A cursed lineage",
+      "rarity": "demon_king",
+      "class": "duelist",
+      "weapon": "sword",
+      "signature": "dominion",
+      "art": "Crimson Sky Massacre",
+      "tagline": "The blade drinks. The wielder grows stronger."
+    },
+    "black_flame_fist": {
+      "key": "black_flame_fist",
+      "name": "Demon King's Black Flame Fist",
+      "origin": "The abyssal throne",
+      "rarity": "demon_king",
+      "class": "bruiser",
+      "weapon": "fist",
+      "signature": "dominion",
+      "art": "Black Sun Rising",
+      "tagline": "Fire that burns darker than night."
+    },
+    "sky_devouring_saber": {
+      "key": "sky_devouring_saber",
+      "name": "Sky-Devouring Demon Saber",
+      "origin": "The Demonic Cult",
+      "rarity": "demon_king",
+      "class": "bruiser",
+      "weapon": "saber",
+      "signature": "dominion",
+      "art": "Swallow the Heavens",
+      "tagline": "One sweep, and even the sky is cut."
+    },
+    "six_armed_asura": {
+      "key": "six_armed_asura",
+      "name": "Six-Armed Asura Fist",
+      "origin": "The battlefield beyond death",
+      "rarity": "asura",
+      "class": "bruiser",
+      "weapon": "fist",
+      "signature": "asura_frenzy",
+      "art": "Six Hands of Wrath",
+      "tagline": "Three faces, six arms, endless fury."
+    },
+    "asura_slaughter_sword": {
+      "key": "asura_slaughter_sword",
+      "name": "Asura Slaughter Sword",
+      "origin": "A war-god's oath",
+      "rarity": "asura",
+      "class": "duelist",
+      "weapon": "sword",
+      "signature": "asura_frenzy",
+      "art": "Ten-Thousand Corpse Road",
+      "tagline": "The more he bleeds you, the faster you kill."
+    },
+    "asura_battle_body": {
+      "key": "asura_battle_body",
+      "name": "Asura Battle Body",
+      "origin": "Eternal warfare",
+      "rarity": "asura",
+      "class": "tank",
+      "weapon": "fist",
+      "signature": "asura_frenzy",
+      "art": "Undying War Body",
+      "tagline": "Every wound only makes you stronger."
+    },
+    "war_god_spear": {
+      "key": "war_god_spear",
+      "name": "War-God Asura Spear",
+      "origin": "The heavenly war",
+      "rarity": "asura",
+      "class": "speedster",
+      "weapon": "spear",
+      "signature": "asura_frenzy",
+      "art": "Heaven-Piercing Thrust",
+      "tagline": "A spear that has never once retreated."
+    }
+  },
+  "STYLE_ORDER": [
+    "street_boxing",
+    "shotokan_karate",
+    "amateur_wrestling",
+    "kickboxing",
+    "tavern_brawling",
+    "militia_spear_drill",
+    "village_staff",
+    "bandit_saber",
+    "basic_swordsmanship",
+    "wooden_sword_drill",
+    "knife_fighting",
+    "rope_dart",
+    "broom_staff",
+    "iron_shirt_basics",
+    "horse_stance",
+    "breath_counting",
+    "third_rate_sword",
+    "wanderer_sword",
+    "pugilism",
+    "shuai_jiao",
+    "prizefighting",
+    "flail_swing",
+    "escort_saber",
+    "drunken_brawler",
+    "sword_dance",
+    "shadowboxing",
+    "stone_palm",
+    "spear_wall",
+    "courier_legs",
+    "luohan_fist",
+    "muay_thai",
+    "taekwondo",
+    "judo",
+    "aikido",
+    "capoeira",
+    "savate",
+    "kendo",
+    "kenjutsu",
+    "bojutsu",
+    "sojutsu",
+    "systema",
+    "long_fist",
+    "pankration",
+    "glima",
+    "catch_wrestling",
+    "shorinji_kempo",
+    "ninjutsu",
+    "gatka",
+    "longsword",
+    "rapier",
+    "willow_saber",
+    "old_jujutsu",
+    "kobudo",
+    "iron_chain_whip",
+    "hwarang",
+    "wing_chun",
+    "baguazhang",
+    "xingyiquan",
+    "chen_taiji",
+    "hung_gar",
+    "choy_li_fut",
+    "praying_mantis",
+    "eagle_claw",
+    "monkey_fist",
+    "snake_fist",
+    "crane_style",
+    "kyokushin",
+    "bjj",
+    "sambo",
+    "silat",
+    "kali",
+    "iaijutsu",
+    "naginata",
+    "lethwei",
+    "hapkido",
+    "sumo",
+    "bokator",
+    "emei_sword",
+    "kunlun_sword",
+    "tang_hands",
+    "peng_saber",
+    "two_heavens",
+    "intercepting_fist",
+    "muay_boran",
+    "drunken_immortals",
+    "dragon_kung_fu",
+    "bajiquan",
+    "kalaripayattu",
+    "flame_breath",
+    "severing_advance",
+    "pendulum_roll",
+    "seven_injuries",
+    "dog_beating_staff",
+    "plum_blossom_sword",
+    "diamond_body",
+    "taiji_sword",
+    "dragon_subduing_palms",
+    "heavenly_emperor_sword",
+    "nine_yang",
+    "sword_saint",
+    "thousand_hand_palm",
+    "flying_heaven_sword",
+    "big_dipper_fist",
+    "heavenly_demon",
+    "blood_demon_sword",
+    "black_flame_fist",
+    "sky_devouring_saber",
+    "six_armed_asura",
+    "asura_slaughter_sword",
+    "asura_battle_body",
+    "war_god_spear"
+  ],
+  "WEAPON_FAMILIES": {
+    "fist": {
+      "label": "Fists & Palms",
+      "starter": "fists"
+    },
+    "sword": {
+      "label": "Sword",
+      "starter": "kage"
+    },
+    "saber": {
+      "label": "Saber",
+      "starter": "dao"
+    },
+    "spear": {
+      "label": "Spear",
+      "starter": "spear"
+    },
+    "staff": {
+      "label": "Staff",
+      "starter": "staff"
+    },
+    "dual": {
+      "label": "Twin Blades",
+      "starter": "dual_blades"
+    },
+    "greatblade": {
+      "label": "Greatblade",
+      "starter": "nodachi"
+    },
+    "chain": {
+      "label": "Chain Weapon",
+      "starter": "kusarigama"
+    }
+  }
+}

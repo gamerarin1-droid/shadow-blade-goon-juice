@@ -124,6 +124,32 @@ on an animation.
 - No new third-party dependencies. No full-screen redraw loop.
 - Combat, rewards and progression logic were not changed.
 
+## Milestone 5 — 111 martial arts styles
+
+The game is no longer samurai-only. `shadowblade/core/styles.py` adds:
+
+- **111 styles**: real arts (Muay Thai, Wing Chun, Judo, BJJ, Capoeira,
+  Kalaripayattu...), murim/wuxia sects (Mount Hua Plum Blossom Sword,
+  Shaolin Diamond Body, Wudang Taiji Sword, Eighteen Dragon-Subduing Palms,
+  Namgung Heavenly Emperor Sword...), and manga-inspired originals.
+- **Rarities**: Common 30, Uncommon 25, Rare 22, Epic 16, Legendary 10,
+  DEMON KING 4 / ASURA 4 (same top tier). Rarity gives stat points, HP,
+  flat damage and signature strength (power 1-4).
+- **Classes**: Tank, Heavy Hitter, Duelist, Speedster, Counter Master,
+  Trickster, Qi Master. Each sets combat modifiers (guard, poise, dash,
+  heavy, counter, qi, surge, tempo, evasion, read...) and the stance rule-set.
+- **Signature arts**: 15 mechanics (bloom, iron body, rage, drain, flow,
+  crusher, first strike, clash master, insight, momentum, counter storm,
+  fortress, shadow feint, dominion, asura frenzy), each named per style.
+- **Weapons**: styles bring their weapon family. New weapons: Bare Hands,
+  Broad Dao Saber, War Spear, Iron-Capped Staff.
+- **Flow**: start = pick 1 of 3 weighted-random styles; mini-bosses offer 2
+  scrolls, bosses 3; switch learned styles between fights; a codex on the
+  title screen lists all 111. Secret-stance unlocks are replaced by scrolls.
+- Simulated random-play win rates rise with rarity: Common ~56%,
+  Legendary ~69%, Demon King/Asura ~75%.
+- Tests: **114 pass** (25 new style tests).
+
 ## Milestone 4 — Full-screen app, mouse support, Godot-ready layout
 
 - **New UI** (`shadowblade/frontends/textual_app.py`, Textual): full-screen

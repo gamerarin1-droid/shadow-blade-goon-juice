@@ -244,7 +244,7 @@ class ShadowBladeApp(App):
         self.set_status(
             Text.from_markup(
                 "[bold red]SHADOW BLADE[/bold red]\n\n"
-                "[dim]Your run status appears here once you take a stance.[/dim]"
+                "[dim]Your run status appears here once you choose your martial art.[/dim]"
             )
         )
         self.call_after_refresh(self._measure)

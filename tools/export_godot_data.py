@@ -29,6 +29,7 @@ MODULES = [
     "synergies",
     "tactics",
     "run_state",
+    "styles",
 ]
 OUT_DIR = ROOT / "data" / "godot"
 

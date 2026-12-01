@@ -1,4 +1,6 @@
-"""Combat rules and duel flow for Shadow Blade.
+"""Combat rules for Shadow Blade (pure logic: no screen code).
+
+Display panels and prompts for duels live in shadowblade/ui/combat_view.py.
 
 Enemy attacks are chosen before their clues are shown. Clues stay fair:
 reliable tells always mean one attack, ambiguous clues fit two lines,
@@ -13,16 +15,10 @@ Consumables are used here, at most one per duel.
 
 import random
 
-from rich.console import Console
-from rich.panel import Panel
-import questionary
+from shadowblade.core.content import ITEMS, TECHNIQUES
+from shadowblade.core.movesets import get_moveset, net_safe_feint_limit, technique_damage_bonus
+from shadowblade.core.synergies import get_synergy
 
-from content import ITEMS, TECHNIQUES
-from animation import animator, menu_style
-from movesets import get_moveset, net_safe_feint_limit, technique_damage_bonus
-from synergies import get_synergy
-
-console = Console()
 
 # --- Balance numbers (change these to tune the duel) ---
 PLAYER_MAX_HEALTH = 15
@@ -269,14 +265,6 @@ TELL_SCHEDULE = ["reliable", "ambiguous", "deceptive", "reliable"]
 # The Ronin favours high cuts, but keeps all three attacks in play.
 ATTACK_WEIGHTS = {"high": 4, "low": 3, "heavy": 3}
 
-
-
-def health_bar(current, maximum, color, width=18):
-    """Return a coloured Rich health bar string."""
-    filled = round(width * current / maximum)
-    full = "█" * filled
-    empty = "░" * (width - filled)
-    return f"[{color}]{full}[/{color}][grey37]{empty}[/grey37]"
 
 
 def choose_next_attack(history, rng=random, weights=None):
@@ -526,56 +514,6 @@ def apply_consumable(key, items, health, max_health, techniques, technique_key=N
 
     result["message"] = "That consumable is not recognised."
     return result
-
-
-def ask_consumable(items, health, max_health, techniques):
-    """Prompt for one consumable. Returns a result dict, or None if cancelled."""
-    usable = usable_consumables(items, health, max_health, techniques)
-    if not usable:
-        return None
-
-    labels = [
-        f"{ITEMS[key]['name']} x{items[key]} — {ITEMS[key]['description']}"
-        for key in usable
-    ]
-    choice = questionary.select(
-        "Use which consumable?",
-        choices=labels + ["Back"],
-        pointer=">",
-        style=menu_style(),
-    ).ask()
-    if choice is None or choice == "Back":
-        return None
-
-    key = usable[labels.index(choice)]
-    technique_key = None
-    if key == "spirit_elixir":
-        needs_charge = techniques_needing_charge(techniques)
-        if len(needs_charge) > 1:
-            technique_labels = [TECHNIQUES[tech]["name"] for tech in needs_charge]
-            pick = questionary.select(
-                "Restore which technique?",
-                choices=technique_labels + ["Back"],
-                pointer=">",
-                style=menu_style(),
-            ).ask()
-            if pick is None or pick == "Back":
-                return None
-            technique_key = needs_charge[technique_labels.index(pick)]
-
-    return apply_consumable(
-        key, items, health, max_health, techniques, technique_key
-    )
-
-
-def format_history(history):
-    """Show the last three enemy attacks. Never shows future turns."""
-    if not history:
-        return "No exchanges yet."
-    recent = history[-3:]
-    return "   ".join(
-        f"Turn {turn}: {ATTACK_LABELS[attack]}" for turn, attack in recent
-    )
 
 
 def chudan_heal(player_health, heal_used, parry_success, stance, max_health=PLAYER_MAX_HEALTH):
@@ -970,111 +908,6 @@ def resolve_turn(
     return result
 
 
-def show_enemy_turn(turn, enemy, enemy_health, enemy_turn, history,
-                    feint_streak=0, enemy_advantage=False, extra=""):
-    """Display enemy health, its clue, anticipation, and past behaviour."""
-    feint_note = ""
-    if feint_streak == 1:
-        feint_note = "\n[dim]His eyes linger on your shoulders.[/dim]"
-    elif feint_streak >= 2:
-        feint_note = "\n[yellow]He is waiting for the feint.[/yellow]"
-
-    # A parried enemy Feint gives him the tempo for one committed cut.
-    advantage_note = ""
-    if enemy_advantage:
-        advantage_note = (
-            "\n[red]He still holds the tempo from your parried feint.[/red]"
-        )
-
-    max_health = enemy.get("hp", ENEMY_MAX_HEALTH)
-    console.print()
-    console.print(Panel(
-        f"[bold red]{enemy.get('name', ENEMY_NAME)}[/bold red]\n"
-        f"{health_bar(enemy_health, max_health, 'red')}  "
-        f"{enemy_health}/{max_health}\n\n"
-        f"[italic yellow]{enemy_turn['clue']}[/italic yellow]{feint_note}"
-        f"{advantage_note}\n\n"
-        + (f"{extra}\n\n" if extra else "")
-        + f"[dim]Recent: {format_history(history)}[/dim]",
-        title=f"Turn {turn} — {enemy.get('name', ENEMY_NAME)}",
-        border_style="red",
-        padding=(1, 2),
-    ))
-
-
-def show_player_status(player_health, max_health, stance, opening, techniques=None,
-                       sharpened_edge=0, consumable_status="", extra=""):
-    """Display the player's health, stance, techniques and consumable state."""
-    stance_label = STANCES[stance]["label"]
-    opening_text = ""
-    if opening:
-        opening_text = "\n[yellow]Opening: your next Iaido is safe and empowered.[/yellow]"
-
-    sharpened_text = ""
-    if sharpened_edge > 0:
-        sharpened_text = (
-            f"\n[cyan]Sharpened Edge: {sharpened_edge} bank(s) — "
-            "next successful attack +2 each.[/cyan]"
-        )
-
-    technique_text = ""
-    if techniques:
-        parts = []
-        for key, charges in techniques.items():
-            maximum = TECHNIQUES[key]["max_charges"]
-            parts.append(f"{TECHNIQUES[key]['name']} {charges}/{maximum}")
-        if parts:
-            technique_text = "\n[dim]Techniques: " + "   ".join(parts) + "[/dim]"
-
-    consumable_text = ""
-    if consumable_status:
-        consumable_text = f"\n[dim]{consumable_status}[/dim]"
-
-    console.print(Panel(
-        f"[bold cyan]{PLAYER_NAME}[/bold cyan] — [bold white]{stance_label}[/bold white]\n"
-        f"{health_bar(player_health, max_health, 'cyan')}  "
-        f"{player_health}/{max_health}{opening_text}{technique_text}"
-        f"{sharpened_text}{consumable_text}"
-        + (f"\n{extra}" if extra else ""),
-        border_style="cyan",
-        padding=(1, 2),
-    ))
-
-
-def ask_player_action(actions=None):
-    """Show the arrow-key combat menu and return the chosen action."""
-    return questionary.select(
-        "Choose your action:",
-        choices=actions or ACTIONS,
-        pointer=">",
-        style=menu_style(),
-    ).ask()
-
-
-def show_phase_transition(enemy, phase, opening=False):
-    """Announce a boss phase change without revealing future attacks."""
-    title = "THE DUEL OPENS" if opening else "PHASE SHIFT"
-    lines = [
-        f"[bold white]{phase.get('name', 'New phase')}[/bold white]",
-        f"[dim]{enemy.get('name', ENEMY_NAME)} changes his stance.[/dim]",
-    ]
-    special = phase.get("special")
-    if special:
-        lines.append(
-            f"[red]{special['name']}[/red] — a telegraphed special joins his lines."
-        )
-    console.print()
-    animator.beat(0.18)
-    animator.separator(console, "━", "red")
-    console.print(Panel(
-        "\n".join(lines),
-        title=f"[bold red]{title}[/bold red]",
-        border_style="red",
-        padding=(1, 2),
-    ))
-    animator.beat(0.2)
-
-
 def play_fight(enemy, stance, player_state, rng=None, ui=None):
     """Run one duel from start to finish.
 
@@ -1086,6 +919,10 @@ def play_fight(enemy, stance, player_state, rng=None, ui=None):
     Returns a dictionary with outcome, health, techniques, items,
     Sharpened Edge and injuries.
     """
-    from duel import Duel  # imported here: duel.py imports this module
+    from shadowblade.core.duel import Duel  # imported here: duel.py imports this module
 
+    if ui is None:
+        raise ValueError(
+            "play_fight needs a ui adapter, e.g. shadowblade.ui.combat_view.DuelView()"
+        )
     return Duel(enemy, stance, player_state, rng=rng, ui=ui).run()

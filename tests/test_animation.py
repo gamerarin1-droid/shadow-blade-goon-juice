@@ -11,8 +11,8 @@ from types import SimpleNamespace
 
 from rich.console import Console
 
-from animation import Animator, terminal_safe
-from settings import (
+from shadowblade.ui.animation import Animator, terminal_safe
+from shadowblade.core.settings import (
     DEFAULT_SETTINGS,
     load_settings,
     save_settings,

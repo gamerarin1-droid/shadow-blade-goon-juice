@@ -9,7 +9,7 @@ unchanged. Stages 11-20 (Mistveil Lowlands) live in late_content.py and
 are merged into the shared tables below.
 """
 
-from late_content import (
+from shadowblade.core.late_content import (
     MISTVEIL_FIGHTER_TYPES,
     MISTVEIL_ITEMS,
     MISTVEIL_MINIBOSSES,

@@ -11,6 +11,8 @@ import json
 import os
 from pathlib import Path
 
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
 PROGRESS_ENV = "SHADOWBLADE_PROGRESS_FILE"
 DEFAULT_FILENAME = "progress.json"
 
@@ -22,7 +24,8 @@ def progress_path(path=None):
     override = os.environ.get(PROGRESS_ENV)
     if override:
         return Path(override)
-    return Path(__file__).with_name(DEFAULT_FILENAME)
+    # Saved next to main.py at the project root, not inside the package.
+    return PROJECT_ROOT / DEFAULT_FILENAME
 
 
 def load_unlocked_stances(path=None):

@@ -6,10 +6,10 @@ Run with:  py -m unittest discover -s tests -t .
 import random
 import unittest
 
-import combat
-import tactics as tx
-from duel import Duel, QuietUI
-from run_state import RunState
+from shadowblade.core import combat
+from shadowblade.core import tactics as tx
+from shadowblade.core.duel import Duel, QuietUI
+from shadowblade.core.run_state import RunState
 
 
 class ScriptRng:
@@ -406,7 +406,7 @@ class StatAndDuelTests(unittest.TestCase):
         self.assertEqual(strong["enemy_damage"] - weak["enemy_damage"], 2)
 
     def test_full_duels_finish_for_every_enemy(self):
-        from content import MINIBOSSES, STAGES
+        from shadowblade.core.content import MINIBOSSES, STAGES
         enemies = list(STAGES) + [dict(v, profile_key=k) for k, v in MINIBOSSES.items()]
         for index, enemy in enumerate(enemies):
             rng = random.Random(index)

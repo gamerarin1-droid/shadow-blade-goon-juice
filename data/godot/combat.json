@@ -1,0 +1,258 @@
+{
+  "ACTIONS": [
+    "Parry High",
+    "Parry Low",
+    "Dash Slash",
+    "Feint",
+    "Iaido Strike"
+  ],
+  "ACTION_HELP": [
+    [
+      "Parry High",
+      "Stops a high slash, counters hard, and opens a safe Iaido."
+    ],
+    [
+      "Parry Low",
+      "Stops a low sweep, counters hard, and opens a safe Iaido."
+    ],
+    [
+      "Dash Slash",
+      "Dependable light damage. Slips past high and low, but not heavy."
+    ],
+    [
+      "Feint",
+      "Avoids any attack and can open one safe Iaido per duel. Do not repeat it."
+    ],
+    [
+      "Iaido Strike",
+      "Powerful cut. Safe only from an opening; otherwise both blades land."
+    ],
+    [
+      "Use a consumable",
+      "Once per duel. Healing or Spirit Elixir, chosen in the fight."
+    ]
+  ],
+  "AMBIGUOUS_CLUES": [
+    [
+      "He glides half a step closer, blade held level.",
+      [
+        "high",
+        "low"
+      ]
+    ],
+    [
+      "His weight rolls onto his front foot.",
+      [
+        "high",
+        "heavy"
+      ]
+    ],
+    [
+      "His grip loosens, then tightens again.",
+      [
+        "low",
+        "heavy"
+      ]
+    ],
+    [
+      "He shifts his grip and turns the blade flat.",
+      [
+        "high",
+        "low"
+      ]
+    ],
+    [
+      "His heel lifts as both hands draw back.",
+      [
+        "high",
+        "heavy"
+      ]
+    ],
+    [
+      "He sinks slightly, blade angled across his body.",
+      [
+        "low",
+        "heavy"
+      ]
+    ]
+  ],
+  "ATTACK_LABELS": {
+    "high": "HIGH ATTACK",
+    "low": "LOW ATTACK",
+    "heavy": "HEAVY ATTACK",
+    "feint": "ENEMY FEINT"
+  },
+  "ATTACK_WEIGHTS": {
+    "high": 4,
+    "low": 3,
+    "heavy": 3
+  },
+  "CONSUMABLE_ACTION": "Use a consumable (1 per duel)",
+  "CONSUMABLE_KEYS": [
+    "healing_elixir",
+    "spirit_elixir",
+    "mist_tonic"
+  ],
+  "DASH_SLASH_DAMAGE": 4,
+  "DECEPTIVE_CLUES": {
+    "high": [
+      "His shoulders drop as if to sweep — then his rear foot digs in.",
+      "He lets the point drift low — then his weight snaps forward and the steel rises."
+    ],
+    "low": [
+      "He lifts his blade, then lets it fall back level as his gaze sinks.",
+      "He raises his guard a hand's width, then sinks beneath it as his gaze drops."
+    ],
+    "heavy": [
+      "He starts to glide closer — then his breathing slows and both hands settle.",
+      "He steps lightly as if to cut — then his breath slows and his grip locks."
+    ]
+  },
+  "ENEMY_MAX_HEALTH": 20,
+  "ENEMY_NAME": "Ronin of the Ash Gate",
+  "FEINT_FOLLOWUP_BONUS": 2,
+  "FEINT_PUNISH_AT": 3,
+  "FEINT_SAFE_OPENINGS": 1,
+  "GEDAN_REDUCTION": 3,
+  "GOGAN_COUNTER_PENALTY": 2,
+  "GOGAN_HEAVY_REDUCTION": 2,
+  "GOGAN_IAIDO_BONUS": 2,
+  "HASSO_COUNTER_BONUS": 2,
+  "HASSO_IAIDO_BONUS": 2,
+  "HEALING_ELIXIR_HEAL": 5,
+  "HEAVY_ATTACK_DAMAGE": 8,
+  "IAIDO_DAMAGE": 7,
+  "IAIDO_HEAVY_SELF_DAMAGE": 6,
+  "IAIDO_OPENING_BONUS": 6,
+  "IAIDO_REPEAT_DAMAGE_PENALTY": 3,
+  "IAIDO_REPEAT_SELF_PENALTY": 3,
+  "IAIDO_SELF_DAMAGE": 3,
+  "INTENT_NAMES": {
+    "high": "high slash",
+    "low": "low sweep",
+    "heavy": "heavy charge",
+    "feint": "feint"
+  },
+  "IRON_REVERSAL_DAMAGE": 10,
+  "JADE_REDUCTION": 2,
+  "JODAN_IAIDO_BONUS": 3,
+  "JODAN_PUNISHMENT": 2,
+  "KAGEBUSHI_FEINT_FOLLOWUP_BONUS": 2,
+  "KAGEBUSHI_PUNISHMENT": 2,
+  "KAGEBUSHI_SAFE_FEINTS": 2,
+  "KAGERO_IAIDO_PENALTY": 2,
+  "KAGERO_SAFE_FEINTS": 2,
+  "KATANA_DASH_BONUS": 2,
+  "LIGHT_ATTACK_DAMAGE": 5,
+  "MASK_FOCUS_BONUS": 3,
+  "MINIBOSS_STANCE_UNLOCKS": {
+    "brute": "Gogan",
+    "fang": "Kagero",
+    "heron": "Mizukage",
+    "widow": "Kagebushi"
+  },
+  "MIST_STEP_HEAVY_DAMAGE": 4,
+  "MIST_TONIC_HEAL": 7,
+  "MIZUKAGE_COUNTER_BONUS": 2,
+  "MIZUKAGE_DASH_PENALTY": 1,
+  "PARRY_COUNTER_DAMAGE": 7,
+  "PLAYER_MAX_HEALTH": 15,
+  "PLAYER_NAME": "You",
+  "RELIABLE_CLUES": {
+    "high": [
+      "His rear foot digs into the dirt.",
+      "His lead shoulder turns a fraction too far.",
+      "He rolls his wrists and lifts the blade toward your collar."
+    ],
+    "low": [
+      "His shoulders drop, and his gaze sinks toward your knees.",
+      "His rear hand slides down the hilt.",
+      "His point dips and traces a low line across the dust."
+    ],
+    "heavy": [
+      "His breathing becomes unusually slow.",
+      "Both hands settle on the hilt, and his jaw tightens.",
+      "He squares his shoulders and gathers his whole body behind the blade."
+    ],
+    "feint": [
+      "Steel flickers forward, then withdraws. He has not committed to the strike.",
+      "His blade darts out and snaps back — a probe, not a cut. Do not overcommit.",
+      "A half-step, a shallow flick of steel — then the blade is gone again."
+    ]
+  },
+  "SECRET_STANCE_ORDER": [
+    "Gogan",
+    "Kagero",
+    "Mizukage",
+    "Kagebushi"
+  ],
+  "SHARPENED_EDGE_BONUS": 2,
+  "STANCES": {
+    "Chudan": {
+      "label": "CHUDAN — Balanced",
+      "summary": "A reliable, beginner-friendly guard. Forgiving and steady.",
+      "passive": "The first clean parry while wounded restores 1 HP."
+    },
+    "Jodan": {
+      "label": "JODAN — Aggressive",
+      "summary": "A high guard that commits everything to the cut.",
+      "passive": "Iaido deals +3 damage. Failed parries deal +2 damage to you."
+    },
+    "Gedan": {
+      "label": "GEDAN — Defensive",
+      "summary": "A low, patient guard built to survive one bad exchange.",
+      "passive": "Your first failed parry deals 3 less damage. No attack bonus."
+    },
+    "Hasso": {
+      "label": "HASSO — Counterattack",
+      "summary": "A technical stance that turns defence into a killing line.",
+      "passive": "Parry counters deal +2. Iaido from an opening deals +2 extra."
+    },
+    "Gogan": {
+      "label": "GŌGAN — Iron Mountain",
+      "summary": "A rooted guard that takes the weight of a committed cut and gives it back.",
+      "passive": "Heavy Charge damage is reduced by 2. Parry counters deal 2 less. Iaido from an opening deals +2.",
+      "secret": true
+    },
+    "Kagero": {
+      "label": "KAGERŌ — Shadow Flicker",
+      "summary": "A broken rhythm that slips the line of attack and hides the draw-cut.",
+      "passive": "Two safe Feint openings, until he reads the pattern. Enemy feint follow-ups lose their bonus. Iaido from an opening deals 2 less.",
+      "secret": true
+    },
+    "Mizukage": {
+      "label": "MIZUKAGE — Flowing Shadow",
+      "summary": "A fluid defensive stance focused on evasion, counterattacks and exploiting enemy openings.",
+      "passive": "Parry counters deal +2. First clean parry while wounded restores 1 HP. Dash Slash deals 1 less.",
+      "secret": true
+    },
+    "Kagebushi": {
+      "label": "KAGEBUSHI — Phantom Deceiver",
+      "summary": "A tactical stance focused on Feints, misdirection and punishing enemies that commit to attacks.",
+      "passive": "Two safe Feint openings. Attacks from a Feint opening deal +2. Failed parries deal +2 damage to you.",
+      "secret": true
+    }
+  },
+  "STANCE_ORDER": [
+    "Chudan",
+    "Jodan",
+    "Gedan",
+    "Hasso"
+  ],
+  "STILL_WATER_DAMAGE": 12,
+  "STILL_WATER_FAILURE": 3,
+  "TACHI_IAIDO_BONUS": 2,
+  "TECHNIQUE_ACTIONS": {
+    "Iron Reversal": "iron_reversal",
+    "Phantom Step": "phantom_step",
+    "Still Water": "still_water",
+    "Mist Step": "mist_step"
+  },
+  "TELL_SCHEDULE": [
+    "reliable",
+    "ambiguous",
+    "deceptive",
+    "reliable"
+  ],
+  "WARRIOR_RESOLVE_BONUS": 2
+}

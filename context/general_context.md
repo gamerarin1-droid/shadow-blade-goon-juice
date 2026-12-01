@@ -41,6 +41,12 @@ questionary
 
 ## 3. File map
 
+> **Update (Milestone 4):** the code now lives in the `shadowblade/` package.
+> `main.py` only picks a frontend; the old `main.py` is `shadowblade/game.py`,
+> and the rules files moved to `shadowblade/core/` (combat display code moved
+> to `shadowblade/ui/combat_view.py`). See `docs/ARCHITECTURE.md` for the current
+> map. The table below describes each module's job and still applies to the new paths.
+
 | File | Responsibility |
 |---|---|
 | `main.py` | Terminal UI, menus, run flow, region transitions, reward screens, developer/testing shortcuts |
@@ -55,8 +61,9 @@ questionary
 | `context/general_context.md` | This handoff document |
 | `context/AGENTS.md` | Intentionally blank |
 
-The project is a Git repository backed up at
-`https://github.com/dragonpwoh01/Shadowblade`. See `PROJECT_STATUS.md` for
+The project is a Git repository at
+`https://github.com/gamerarin1-droid/shadow-blade-goon-juice` (forked in
+spirit from `dragonpwoh01/Shadowblade`). See `PROJECT_STATUS.md` for
 the latest milestones (movesets, animation, tactical combat).
 
 ## 4. Architecture overview

@@ -12,9 +12,9 @@ import re
 import sys
 import time
 
-import questionary
+from shadowblade.ui import port
 
-from settings import DEFAULT_SETTINGS, VALID_SPEEDS
+from shadowblade.core.settings import DEFAULT_SETTINGS, VALID_SPEEDS
 
 
 def _ensure_utf8_stdout():
@@ -70,39 +70,15 @@ SPEED_PRESETS = {
     "instant": (0.0, 0.0, 0.0),
 }
 
-MENU_STYLE = questionary.Style([
-    ("qmark", "fg:#c0392b bold"),
-    ("question", "bold"),
-    ("pointer", "fg:#e74c3c bold"),
-    ("highlighted", "fg:#f1c40f bold"),
-    ("selected", "fg:#2ecc71"),
-    ("answer", "fg:#f1c40f"),
-    ("instruction", "fg:#7f8c8d"),
-])
 
 
 def _default_key_reader():
-    """Return True when a key is waiting, without blocking."""
-    try:
-        import msvcrt
-        return msvcrt.kbhit()
-    except ImportError:
-        import select
-        try:
-            return bool(select.select([sys.stdin], [], [], 0)[0])
-        except (OSError, ValueError):
-            return False
+    """True when the active frontend says the player wants to skip."""
+    return port.key_waiting()
 
 
 def _default_key_consumer():
-    try:
-        import msvcrt
-        msvcrt.getwch()
-    except ImportError:
-        try:
-            sys.stdin.read(1)
-        except (OSError, ValueError):
-            pass
+    port.consume_key()
 
 
 class Animator:
@@ -340,5 +316,5 @@ animator = Animator()
 
 
 def menu_style():
-    """Shared arrow-key menu style."""
-    return MENU_STYLE
+    """Kept for old call sites; menu styling now belongs to each frontend."""
+    return None

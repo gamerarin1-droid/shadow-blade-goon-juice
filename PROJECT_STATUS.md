@@ -124,6 +124,28 @@ on an animation.
 - No new third-party dependencies. No full-screen redraw loop.
 - Combat, rewards and progression logic were not changed.
 
+## Milestone 4 — Full-screen app, mouse support, Godot-ready layout
+
+- **New UI** (`shadowblade/frontends/textual_app.py`, Textual): full-screen
+  window with a scrolling story/combat log, a live status sidebar (HP,
+  posture, qi, range, wounds, stats, techniques, pack) and clickable choice
+  buttons. Number keys, arrows/Tab + Enter, mouse wheel, Space to skip text,
+  Ctrl+Q to quit. Crashes are written to `crash.log` instead of vanishing.
+- **Classic mode** kept: `py main.py --classic`.
+- **Reorganized** into a package:
+  - `shadowblade/core/` pure rules and data. A test fails if anything in it
+    imports rich, questionary, textual or UI modules.
+  - `shadowblade/ui/port.py` is the single frontend interface (print, select,
+    text, status). Game code never touches a terminal directly.
+  - `shadowblade/ui/combat_view.py` holds duel panels and `DuelView`.
+  - `shadowblade/game.py` is the run flow (formerly `main.py`).
+- **Godot prep**: `py tools/export_godot_data.py` writes all 163 core tables
+  (numbers, enemies, clues, weapons, stances, tactics) to `data/godot/*.json`.
+  `docs/ARCHITECTURE.md` describes the porting plan.
+- `progress.py` / `settings.py` still save `progress.json` / `settings.json`
+  at the project root (only their path lookup changed, for the move).
+- Tests: **89 pass**, including a mouse-click test of the Textual app.
+
 ## Milestone 3 — Tactical combat (nine systems)
 
 The duel used to be one loop: read the clue, pick the answer. It is now

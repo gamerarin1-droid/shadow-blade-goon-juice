@@ -1,0 +1,193 @@
+{
+  "WEAPONS": {
+    "kage": {
+      "name": "KAGE — The Shadow Blade",
+      "description": "Your balanced ancestral katana. Adapts cleanly to every stance.",
+      "speed": "Balanced",
+      "range": "Medium"
+    },
+    "ash_gate_katana": {
+      "name": "Ash Gate Katana",
+      "description": "Forged at the Ash Gate. Dash Slash deals +2 damage.",
+      "speed": "Fast",
+      "range": "Medium"
+    },
+    "tidebound_tachi": {
+      "name": "Tidebound Tachi",
+      "description": "Curved Mistveil blade. Iaido from an opening deals +2 damage.",
+      "speed": "Medium",
+      "range": "Long"
+    },
+    "dual_blades": {
+      "name": "Dual Blades",
+      "description": "Twin short blades built for rapid counters and relentless follow-ups.",
+      "speed": "Very Fast",
+      "range": "Short"
+    },
+    "nodachi": {
+      "name": "Nodachi",
+      "description": "A massive field blade with crushing reach and high commitment.",
+      "speed": "Slow",
+      "range": "Very Long"
+    },
+    "kusarigama": {
+      "name": "Kusarigama",
+      "description": "Chain-sickle for low sweeps, entanglement, and deceptive feints.",
+      "speed": "Fast",
+      "range": "Variable"
+    }
+  },
+  "WEAPON_ORDER": [
+    "kage",
+    "ash_gate_katana",
+    "tidebound_tachi",
+    "dual_blades",
+    "nodachi",
+    "kusarigama"
+  ],
+  "WEAPON_STANCE_COMPATIBILITY": {
+    "kage": [
+      "Chudan",
+      "Gedan",
+      "Gogan",
+      "Hasso",
+      "Jodan",
+      "Kagebushi",
+      "Kagero",
+      "Mizukage"
+    ],
+    "ash_gate_katana": [
+      "Chudan",
+      "Gogan",
+      "Hasso",
+      "Jodan"
+    ],
+    "tidebound_tachi": [
+      "Chudan",
+      "Hasso",
+      "Kagero",
+      "Mizukage"
+    ],
+    "dual_blades": [
+      "Hasso",
+      "Kagebushi",
+      "Kagero",
+      "Mizukage"
+    ],
+    "nodachi": [
+      "Gogan",
+      "Hasso",
+      "Jodan"
+    ],
+    "kusarigama": [
+      "Gedan",
+      "Kagebushi",
+      "Kagero",
+      "Mizukage"
+    ]
+  },
+  "WEAPON_STANCE_SYNERGIES": {
+    "('kage', 'Chudan')": {
+      "name": "Balanced Shadow",
+      "description": "Reliable, disciplined swordplay with steady counter timing."
+    },
+    "('nodachi', 'Jodan')": {
+      "name": "Heaven-Splitting Cleave",
+      "description": "Long-reach Iaido from an opening deals +3; Dash Slash deals +1.",
+      "iaido_opening_bonus": 3,
+      "dash_bonus": 1,
+      "heavy_cleave": true
+    },
+    "('nodachi', 'Gogan')": {
+      "name": "Mountain Breaker",
+      "description": "Parry counters regain +2 impact and opening Iaido deals +2.",
+      "parry_counter_bonus": 2,
+      "iaido_opening_bonus": 2,
+      "heavy_cleave": true
+    },
+    "('nodachi', 'Hasso')": {
+      "name": "Sweeping Horizon",
+      "description": "Long-range parry counters deal +2; Dash Slash deals +1.",
+      "parry_counter_bonus": 2,
+      "dash_bonus": 1
+    },
+    "('dual_blades', 'Hasso')": {
+      "name": "Twin-Fang Counter",
+      "description": "Rapid twin-strike adds +2 to Dash Slash and +1 to parry counters.",
+      "parry_counter_bonus": 1,
+      "dash_bonus": 2,
+      "twin_strike": true
+    },
+    "('dual_blades', 'Kagero')": {
+      "name": "Flicker Flurry",
+      "description": "Fast feint follow-ups deal +2; Dash Slash deals +1.",
+      "feint_followup_bonus": 2,
+      "dash_bonus": 1,
+      "twin_strike": true
+    },
+    "('dual_blades', 'Mizukage')": {
+      "name": "Flowing Twin-Cut",
+      "description": "Offsets Mizukage's Dash penalty (+1 Dash) and adds +1 parry counter.",
+      "parry_counter_bonus": 1,
+      "dash_bonus": 1,
+      "twin_strike": true
+    },
+    "('dual_blades', 'Kagebushi')": {
+      "name": "Phantom Flurry",
+      "description": "Feint follow-ups deal +2 and Dash Slash deals +1.",
+      "feint_followup_bonus": 2,
+      "dash_bonus": 1,
+      "twin_strike": true
+    },
+    "('kusarigama', 'Gedan')": {
+      "name": "Chain Entangle",
+      "description": "Low control adds +2 to Feint follow-ups and +1 to parry counters.",
+      "feint_followup_bonus": 2,
+      "parry_counter_bonus": 1,
+      "chain_entangle": true
+    },
+    "('kusarigama', 'Kagero')": {
+      "name": "Shadow Snare",
+      "description": "Deceptive chain feints add +2 to Feint follow-ups.",
+      "feint_followup_bonus": 2,
+      "chain_entangle": true
+    },
+    "('kusarigama', 'Mizukage')": {
+      "name": "Tidal Chain",
+      "description": "Flowing chain counters deal +1 and Feint follow-ups deal +1.",
+      "parry_counter_bonus": 1,
+      "feint_followup_bonus": 1,
+      "chain_entangle": true
+    },
+    "('kusarigama', 'Kagebushi')": {
+      "name": "Phantom Snare",
+      "description": "Misdirection adds +2 to Feint follow-ups and +1 to Dash Slash.",
+      "feint_followup_bonus": 2,
+      "dash_bonus": 1,
+      "chain_entangle": true
+    },
+    "('ash_gate_katana', 'Jodan')": {
+      "name": "Ash-Gate Rend",
+      "description": "Aggressive katana line adds +1 to Dash Slash and +1 to opening Iaido.",
+      "dash_bonus": 1,
+      "iaido_opening_bonus": 1
+    },
+    "('ash_gate_katana', 'Hasso')": {
+      "name": "Ashen Counter-Line",
+      "description": "Parry counters deal +1 and Dash Slash deals +1.",
+      "parry_counter_bonus": 1,
+      "dash_bonus": 1
+    },
+    "('tidebound_tachi', 'Mizukage')": {
+      "name": "Tidal Draw",
+      "description": "Flowing tachi draw adds +2 to opening Iaido and +1 to parry counters.",
+      "iaido_opening_bonus": 2,
+      "parry_counter_bonus": 1
+    },
+    "('tidebound_tachi', 'Kagero')": {
+      "name": "Mist-Flicker Draw",
+      "description": "Hidden tachi draw adds +2 to opening Iaido.",
+      "iaido_opening_bonus": 2
+    }
+  }
+}

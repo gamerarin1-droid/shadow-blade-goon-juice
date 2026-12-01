@@ -7,8 +7,8 @@ import os
 import tempfile
 import unittest
 
-import combat
-from movesets import (
+from shadowblade.core import combat
+from shadowblade.core.movesets import (
     DEFAULT_TRAITS,
     MOVESETS,
     get_moveset,
@@ -17,8 +17,8 @@ from movesets import (
     presentation_keys,
     technique_damage_bonus,
 )
-from run_state import RunState
-from synergies import (
+from shadowblade.core.run_state import RunState
+from shadowblade.core.synergies import (
     WEAPON_ORDER,
     WEAPON_STANCE_COMPATIBILITY,
     compatibility_indicator,

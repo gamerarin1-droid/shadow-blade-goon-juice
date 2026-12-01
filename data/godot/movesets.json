@@ -1,0 +1,755 @@
+{
+  "DEFAULT_TRAITS": {
+    "deflect": 0,
+    "dash_evades_heavy": false,
+    "extra_safe_feint": 0,
+    "draw_guard": 0,
+    "follow_up_damage": 0,
+    "technique_bonus": {}
+  },
+  "MOVESETS": {
+    "('kage', 'Chudan')": {
+      "name": "Balanced Shadow",
+      "basic": {
+        "name": "Center-Line Cut",
+        "speed": "Balanced",
+        "range": "Medium",
+        "pattern": "middle, middle, low"
+      },
+      "combo": [
+        "Center-Line Cut",
+        "Returning Cut",
+        "Still-Point Thrust"
+      ],
+      "special": "Shadow Counter — a clean two-beat riposte after any parry.",
+      "follow_up": "Pommel Check — a short hilt strike that keeps pressure.",
+      "recovery": "Steady Recovery — the shortest guard gap of the KAGE forms.",
+      "defense": "Reliable Guard — small deflection on a wrong read.",
+      "technique": "Techniques flow without extra risk.",
+      "traits": {
+        "deflect": 1,
+        "dash_evades_heavy": false,
+        "extra_safe_feint": 0,
+        "draw_guard": 0,
+        "follow_up_damage": 0,
+        "technique_bonus": {
+          "Iron Reversal": 1
+        }
+      }
+    },
+    "('kage', 'Jodan')": {
+      "name": "Falling Shadow",
+      "basic": {
+        "name": "Overhead Fall",
+        "speed": "Fast",
+        "range": "Medium",
+        "pattern": "high, high, low"
+      },
+      "combo": [
+        "Overhead Fall",
+        "Rising Shadow",
+        "Severing Draw"
+      ],
+      "special": "Moon-Cleaving Cut — a committed vertical finisher.",
+      "follow_up": "Descending Hilt — a sharp check after the blade passes.",
+      "recovery": "High Commitment — long recovery if the read is wrong.",
+      "defense": "Open High Guard — no deflection; the cut must land first.",
+      "technique": "Iaido already gains Jodan's damage; the draw is still exposed.",
+      "traits": {
+        "deflect": 0,
+        "dash_evades_heavy": false,
+        "extra_safe_feint": 0,
+        "draw_guard": 0,
+        "follow_up_damage": 1,
+        "technique_bonus": {}
+      }
+    },
+    "('kage', 'Gedan')": {
+      "name": "Low Shadow",
+      "basic": {
+        "name": "Grounding Cut",
+        "speed": "Balanced",
+        "range": "Medium",
+        "pattern": "low, middle, low"
+      },
+      "combo": [
+        "Grounding Cut",
+        "Ankle Bite",
+        "Rising Sweep"
+      ],
+      "special": "Earth-Bound Counter — turns a low attack into a rising cut.",
+      "follow_up": "Low Hilt — a short check below the opponent's guard.",
+      "recovery": "Patient Recovery — slow but very safe.",
+      "defense": "Low Guard — absorbs part of a wrong parry.",
+      "technique": "Still Water reads the low line more cleanly.",
+      "traits": {
+        "deflect": 1,
+        "dash_evades_heavy": false,
+        "extra_safe_feint": 0,
+        "draw_guard": 0,
+        "follow_up_damage": 0,
+        "technique_bonus": {
+          "Still Water": 1
+        }
+      }
+    },
+    "('kage', 'Hasso')": {
+      "name": "Side Shadow",
+      "basic": {
+        "name": "Sideward Kissaki",
+        "speed": "Fast",
+        "range": "Medium",
+        "pattern": "middle, side, middle"
+      },
+      "combo": [
+        "Sideward Kissaki",
+        "Wheel Cut",
+        "Returning Line"
+      ],
+      "special": "Half-Moon Counter — a circular counter from the side guard.",
+      "follow_up": "Shoulder Check — a follow-up that opens the next line.",
+      "recovery": "Measured Recovery — balanced guard return.",
+      "defense": "Angled Guard — reliable against side cuts.",
+      "technique": "Iaido from an opening remains the strongest finish.",
+      "traits": {
+        "deflect": 0,
+        "dash_evades_heavy": false,
+        "extra_safe_feint": 0,
+        "draw_guard": 0,
+        "follow_up_damage": 1,
+        "technique_bonus": {}
+      }
+    },
+    "('kage', 'Gogan')": {
+      "name": "Iron Shadow",
+      "basic": {
+        "name": "Mountain Cut",
+        "speed": "Slow",
+        "range": "Medium",
+        "pattern": "high, middle, low"
+      },
+      "combo": [
+        "Mountain Cut",
+        "Rooted Push",
+        "Stone Draw"
+      ],
+      "special": "Iron Shadow Reversal — takes the weight and gives it back.",
+      "follow_up": "Immovable Hilt — a heavy check after the parry.",
+      "recovery": "Rooted Recovery — slow, but hard to punish.",
+      "defense": "Rooted Guard — strong deflection on a wrong read.",
+      "technique": "Iron Reversal carries KAGE's balance into the counter.",
+      "traits": {
+        "deflect": 2,
+        "dash_evades_heavy": false,
+        "extra_safe_feint": 0,
+        "draw_guard": 1,
+        "follow_up_damage": 0,
+        "technique_bonus": {
+          "Iron Reversal": 2
+        }
+      }
+    },
+    "('kage', 'Kagero')": {
+      "name": "Flicker Shadow",
+      "basic": {
+        "name": "Flickering Cut",
+        "speed": "Very Fast",
+        "range": "Medium",
+        "pattern": "middle, empty, middle"
+      },
+      "combo": [
+        "Flickering Cut",
+        "Vanishing Edge",
+        "Shadow Draw"
+      ],
+      "special": "Now-You-See Cut — a broken-tempo cut that hides its line.",
+      "follow_up": "Afterimage Hilt — a check from the blind side.",
+      "recovery": "Light Recovery — quick return to guard.",
+      "defense": "Broken Guard — relies on movement, not deflection.",
+      "technique": "One extra safe Feint opening each duel.",
+      "traits": {
+        "deflect": 0,
+        "dash_evades_heavy": false,
+        "extra_safe_feint": 1,
+        "draw_guard": 0,
+        "follow_up_damage": 0,
+        "technique_bonus": {}
+      }
+    },
+    "('kage', 'Mizukage')": {
+      "name": "Flowing Shadow",
+      "basic": {
+        "name": "Flowing Cut",
+        "speed": "Fast",
+        "range": "Medium",
+        "pattern": "middle, low, middle"
+      },
+      "combo": [
+        "Flowing Cut",
+        "Redirecting Cut",
+        "Tidal Draw"
+      ],
+      "special": "Water-Form Counter — redirects the line of the attack.",
+      "follow_up": "Current Hilt — a short follow-up that keeps the flow.",
+      "recovery": "Fluid Recovery — recovers while stepping offline.",
+      "defense": "Flowing Guard — small deflection on a wrong read.",
+      "technique": "Iaido pays for the flow with a slightly weaker opening cut.",
+      "traits": {
+        "deflect": 1,
+        "dash_evades_heavy": false,
+        "extra_safe_feint": 0,
+        "draw_guard": 0,
+        "follow_up_damage": 0,
+        "technique_bonus": {}
+      }
+    },
+    "('kage', 'Kagebushi')": {
+      "name": "Phantom Shadow",
+      "basic": {
+        "name": "Phantom Cut",
+        "speed": "Fast",
+        "range": "Medium",
+        "pattern": "middle, empty, low"
+      },
+      "combo": [
+        "Phantom Cut",
+        "Empty Blade",
+        "Ghost Draw"
+      ],
+      "special": "Deceiver's Counter — punishes a committed attack from an empty line.",
+      "follow_up": "Phantom Hilt — a follow-up that appears from the feint line.",
+      "recovery": "Tricky Recovery — the guard returns late but the line is unclear.",
+      "defense": "Deceptive Guard — no deflection; movement hides the read.",
+      "technique": "One extra safe Feint opening each duel.",
+      "traits": {
+        "deflect": 0,
+        "dash_evades_heavy": false,
+        "extra_safe_feint": 1,
+        "draw_guard": 0,
+        "follow_up_damage": 1,
+        "technique_bonus": {}
+      }
+    },
+    "('ash_gate_katana', 'Chudan')": {
+      "name": "Ashen Center",
+      "basic": {
+        "name": "Ash Line Cut",
+        "speed": "Fast",
+        "range": "Medium",
+        "pattern": "middle, middle, high"
+      },
+      "combo": [
+        "Ash Line Cut",
+        "Cinder Return",
+        "Gate Draw"
+      ],
+      "special": "Ash-Gate Counter — a sparking riposte after a parry.",
+      "follow_up": "Ember Hilt — a hot check that keeps the initiative.",
+      "recovery": "Quick Recovery — fast return to center.",
+      "defense": "Ashen Guard — small deflection on a wrong read.",
+      "technique": "The katana's Dash Slash bonus stays intact.",
+      "traits": {
+        "deflect": 1,
+        "dash_evades_heavy": false,
+        "extra_safe_feint": 0,
+        "draw_guard": 0,
+        "follow_up_damage": 0,
+        "technique_bonus": {}
+      }
+    },
+    "('ash_gate_katana', 'Jodan')": {
+      "name": "Ash-Gate Rend",
+      "basic": {
+        "name": "Cinder Fall",
+        "speed": "Fast",
+        "range": "Medium",
+        "pattern": "high, high, middle"
+      },
+      "combo": [
+        "Cinder Fall",
+        "Ash Rain",
+        "Gate Splitter"
+      ],
+      "special": "Burning Sky Cut — an overhead finisher that rains sparks.",
+      "follow_up": "Falling Ember — a heavy follow-up after the parry.",
+      "recovery": "Long Recovery — the overhead leaves the guard high.",
+      "defense": "Open Guard — no deflection; commit to the cut.",
+      "technique": "Iaido from an opening gains the stance bonus as normal.",
+      "traits": {
+        "deflect": 0,
+        "dash_evades_heavy": false,
+        "extra_safe_feint": 0,
+        "draw_guard": 0,
+        "follow_up_damage": 2,
+        "technique_bonus": {}
+      }
+    },
+    "('ash_gate_katana', 'Hasso')": {
+      "name": "Ashen Counter-Line",
+      "basic": {
+        "name": "Ash Side Cut",
+        "speed": "Very Fast",
+        "range": "Medium",
+        "pattern": "side, middle, side"
+      },
+      "combo": [
+        "Ash Side Cut",
+        "Counter Ember",
+        "Gate Wheel"
+      ],
+      "special": "Ashen Riposte — a fast counter that steps past the heavy line.",
+      "follow_up": "Scorching Hilt — a quick check after the parry.",
+      "recovery": "Snap Recovery — fast enough to slip a Heavy Charge.",
+      "defense": "Angled Guard — turns aside the committed line.",
+      "technique": "Dash Slash can evade a Heavy Charge entirely.",
+      "traits": {
+        "deflect": 0,
+        "dash_evades_heavy": true,
+        "extra_safe_feint": 0,
+        "draw_guard": 0,
+        "follow_up_damage": 1,
+        "technique_bonus": {
+          "Iron Reversal": 1
+        }
+      }
+    },
+    "('ash_gate_katana', 'Gogan')": {
+      "name": "Cinder Mountain",
+      "basic": {
+        "name": "Cinder Mountain Cut",
+        "speed": "Slow",
+        "range": "Medium",
+        "pattern": "high, low, middle"
+      },
+      "combo": [
+        "Cinder Mountain Cut",
+        "Iron Ash",
+        "Gate Breaker"
+      ],
+      "special": "Ashen Mountain — a rooted reversal that answers the heaviest cut.",
+      "follow_up": "Ash Hilt — a short, heavy follow-up.",
+      "recovery": "Rooted Recovery — slow but stable.",
+      "defense": "Rooted Guard — strong deflection and a guarded draw.",
+      "technique": "Iron Reversal gains the mountain's weight.",
+      "traits": {
+        "deflect": 2,
+        "dash_evades_heavy": false,
+        "extra_safe_feint": 0,
+        "draw_guard": 1,
+        "follow_up_damage": 0,
+        "technique_bonus": {
+          "Iron Reversal": 2
+        }
+      }
+    },
+    "('tidebound_tachi', 'Chudan')": {
+      "name": "Tidal Center",
+      "basic": {
+        "name": "Tidal Line",
+        "speed": "Medium",
+        "range": "Long",
+        "pattern": "middle, middle, low"
+      },
+      "combo": [
+        "Tidal Line",
+        "Ebb Cut",
+        "Draw of the Tide"
+      ],
+      "special": "Tidebound Counter — a long, clean riposte.",
+      "follow_up": "Wave Hilt — a measured check after the parry.",
+      "recovery": "Even Recovery — the long blade returns under control.",
+      "defense": "Long Guard — small deflection at extended reach.",
+      "technique": "Iaido from an opening gains the tachi's draw bonus.",
+      "traits": {
+        "deflect": 1,
+        "dash_evades_heavy": false,
+        "extra_safe_feint": 0,
+        "draw_guard": 0,
+        "follow_up_damage": 0,
+        "technique_bonus": {}
+      }
+    },
+    "('tidebound_tachi', 'Hasso')": {
+      "name": "Tide Counter",
+      "basic": {
+        "name": "Wave-Edge Cut",
+        "speed": "Medium",
+        "range": "Long",
+        "pattern": "side, middle, high"
+      },
+      "combo": [
+        "Wave-Edge Cut",
+        "Undertow",
+        "Moon Draw"
+      ],
+      "special": "Tidal Riposte — a long counter that pulls the enemy off line.",
+      "follow_up": "Salt Hilt — a follow-up from the side guard.",
+      "recovery": "Measured Recovery — safe, but not fast.",
+      "defense": "Angled Long Guard — reliable at reach.",
+      "technique": "Opening Iaido and Hasso's counter bonus both apply.",
+      "traits": {
+        "deflect": 0,
+        "dash_evades_heavy": false,
+        "extra_safe_feint": 0,
+        "draw_guard": 0,
+        "follow_up_damage": 1,
+        "technique_bonus": {}
+      }
+    },
+    "('tidebound_tachi', 'Mizukage')": {
+      "name": "Tidal Draw",
+      "basic": {
+        "name": "Flowing Draw",
+        "speed": "Medium",
+        "range": "Long",
+        "pattern": "low, middle, high"
+      },
+      "combo": [
+        "Flowing Draw",
+        "Ebb Return",
+        "Deep Current"
+      ],
+      "special": "Mist-Water Counter — redirects a cut into a long draw.",
+      "follow_up": "Drift Hilt — a short follow-up from the flow.",
+      "recovery": "Fluid Recovery — recovers while drifting back.",
+      "defense": "Flowing Guard — deflection and a guarded draw.",
+      "technique": "Iaido from an opening gains the tachi's draw bonus.",
+      "traits": {
+        "deflect": 1,
+        "dash_evades_heavy": false,
+        "extra_safe_feint": 0,
+        "draw_guard": 1,
+        "follow_up_damage": 0,
+        "technique_bonus": {}
+      }
+    },
+    "('tidebound_tachi', 'Kagero')": {
+      "name": "Mist-Flicker Draw",
+      "basic": {
+        "name": "Mist Flicker",
+        "speed": "Fast",
+        "range": "Long",
+        "pattern": "middle, empty, high"
+      },
+      "combo": [
+        "Mist Flicker",
+        "Vanishing Tide",
+        "Hidden Draw"
+      ],
+      "special": "Fog-Cut — a hidden draw from the mist line.",
+      "follow_up": "Mist Hilt — a check that vanishes after the strike.",
+      "recovery": "Light Recovery — quick enough to hide the return.",
+      "defense": "Mist Guard — movement instead of deflection.",
+      "technique": "One extra safe Feint opening each duel.",
+      "traits": {
+        "deflect": 0,
+        "dash_evades_heavy": false,
+        "extra_safe_feint": 1,
+        "draw_guard": 0,
+        "follow_up_damage": 0,
+        "technique_bonus": {}
+      }
+    },
+    "('dual_blades', 'Hasso')": {
+      "name": "Twin-Fang Counter",
+      "basic": {
+        "name": "Twin Fang",
+        "speed": "Very Fast",
+        "range": "Short",
+        "pattern": "side, side, middle"
+      },
+      "combo": [
+        "Twin Fang",
+        "Cross Riposte",
+        "Fang Follow"
+      ],
+      "special": "Double Riposte — both blades answer the parry.",
+      "follow_up": "Second Fang — a rapid follow-up strike.",
+      "recovery": "Snap Recovery — short enough to slip a Heavy Charge.",
+      "defense": "Cross Guard — fast, angled defence.",
+      "technique": "Dash Slash can evade a Heavy Charge entirely.",
+      "traits": {
+        "deflect": 0,
+        "dash_evades_heavy": true,
+        "extra_safe_feint": 0,
+        "draw_guard": 0,
+        "follow_up_damage": 2,
+        "technique_bonus": {}
+      }
+    },
+    "('dual_blades', 'Kagero')": {
+      "name": "Flicker Flurry",
+      "basic": {
+        "name": "Flicker Jab",
+        "speed": "Very Fast",
+        "range": "Short",
+        "pattern": "middle, empty, side"
+      },
+      "combo": [
+        "Flicker Jab",
+        "Phantom Cross",
+        "Blink Follow"
+      ],
+      "special": "Afterimage Flurry — a blur of cuts from the broken line.",
+      "follow_up": "Blink Fang — a follow-up from outside the guard.",
+      "recovery": "Light Recovery — the fastest guard return.",
+      "defense": "Flicker Guard — evades rather than blocks.",
+      "technique": "One extra safe Feint opening each duel.",
+      "traits": {
+        "deflect": 0,
+        "dash_evades_heavy": true,
+        "extra_safe_feint": 1,
+        "draw_guard": 0,
+        "follow_up_damage": 1,
+        "technique_bonus": {}
+      }
+    },
+    "('dual_blades', 'Mizukage')": {
+      "name": "Flowing Twin-Cut",
+      "basic": {
+        "name": "Twin Current",
+        "speed": "Very Fast",
+        "range": "Short",
+        "pattern": "low, middle, side"
+      },
+      "combo": [
+        "Twin Current",
+        "Eddy Cross",
+        "Flow Follow"
+      ],
+      "special": "Water-Fang Counter — one blade redirects, the other answers.",
+      "follow_up": "Eddy Fang — a follow-up that circles the guard.",
+      "recovery": "Fluid Recovery — steps with the flow.",
+      "defense": "Flowing Guard — small deflection without slowing the blades.",
+      "technique": "Dash Slash can evade a Heavy Charge entirely.",
+      "traits": {
+        "deflect": 1,
+        "dash_evades_heavy": true,
+        "extra_safe_feint": 0,
+        "draw_guard": 0,
+        "follow_up_damage": 0,
+        "technique_bonus": {}
+      }
+    },
+    "('dual_blades', 'Kagebushi')": {
+      "name": "Phantom Flurry",
+      "basic": {
+        "name": "Ghost Jab",
+        "speed": "Very Fast",
+        "range": "Short",
+        "pattern": "middle, empty, side"
+      },
+      "combo": [
+        "Ghost Jab",
+        "Empty Cross",
+        "Phantom Follow"
+      ],
+      "special": "Deceiver's Flurry — punish the commitment, then vanish.",
+      "follow_up": "Ghost Fang — a follow-up from the empty line.",
+      "recovery": "Tricky Recovery — late guard, unclear line.",
+      "defense": "Deceptive Guard — movement hides the read.",
+      "technique": "One extra safe Feint opening each duel.",
+      "traits": {
+        "deflect": 0,
+        "dash_evades_heavy": false,
+        "extra_safe_feint": 1,
+        "draw_guard": 0,
+        "follow_up_damage": 2,
+        "technique_bonus": {}
+      }
+    },
+    "('nodachi', 'Jodan')": {
+      "name": "Heaven-Splitting Cleave",
+      "basic": {
+        "name": "Heaven Split",
+        "speed": "Slow",
+        "range": "Very Long",
+        "pattern": "high, high, low"
+      },
+      "combo": [
+        "Heaven Split",
+        "Cloud Break",
+        "Sky Draw"
+      ],
+      "special": "Horizon Cleave — a field-wide vertical finisher.",
+      "follow_up": "Crushing Hilt — a heavy follow-up after the parry.",
+      "recovery": "Long Recovery — the longest guard gap in the game.",
+      "defense": "Open Guard — no deflection; the reach is the defence.",
+      "technique": "Iaido from an opening gains Jodan and Nodachi bonuses.",
+      "traits": {
+        "deflect": 0,
+        "dash_evades_heavy": false,
+        "extra_safe_feint": 0,
+        "draw_guard": 0,
+        "follow_up_damage": 2,
+        "technique_bonus": {}
+      }
+    },
+    "('nodachi', 'Gogan')": {
+      "name": "Mountain Breaker",
+      "basic": {
+        "name": "Mountain Fall",
+        "speed": "Slow",
+        "range": "Very Long",
+        "pattern": "high, low, middle"
+      },
+      "combo": [
+        "Mountain Fall",
+        "Root Split",
+        "Avalanche Draw"
+      ],
+      "special": "Mountain Breaker — a rooted reversal with crushing reach.",
+      "follow_up": "Stone Hilt — a heavy check after the parry.",
+      "recovery": "Rooted Recovery — slow but nearly immovable.",
+      "defense": "Rooted Guard — strong deflection.",
+      "technique": "Iron Reversal gains the Nodachi's crushing weight.",
+      "traits": {
+        "deflect": 2,
+        "dash_evades_heavy": false,
+        "extra_safe_feint": 0,
+        "draw_guard": 0,
+        "follow_up_damage": 1,
+        "technique_bonus": {
+          "Iron Reversal": 2
+        }
+      }
+    },
+    "('nodachi', 'Hasso')": {
+      "name": "Sweeping Horizon",
+      "basic": {
+        "name": "Horizon Sweep",
+        "speed": "Slow",
+        "range": "Very Long",
+        "pattern": "side, middle, side"
+      },
+      "combo": [
+        "Horizon Sweep",
+        "Wide Return",
+        "Field Draw"
+      ],
+      "special": "Sweeping Counter — a wide riposte that owns the field.",
+      "follow_up": "Long Hilt — a follow-up from the far guard.",
+      "recovery": "Measured Recovery — slow, but the reach keeps space.",
+      "defense": "Angled Long Guard — reliable at distance.",
+      "technique": "Parry counters already gain Hasso's bonus.",
+      "traits": {
+        "deflect": 0,
+        "dash_evades_heavy": false,
+        "extra_safe_feint": 0,
+        "draw_guard": 0,
+        "follow_up_damage": 1,
+        "technique_bonus": {}
+      }
+    },
+    "('kusarigama', 'Gedan')": {
+      "name": "Chain Entangle",
+      "basic": {
+        "name": "Low Chain Sweep",
+        "speed": "Fast",
+        "range": "Variable",
+        "pattern": "low, low, middle"
+      },
+      "combo": [
+        "Low Chain Sweep",
+        "Ankle Snare",
+        "Ground Pull"
+      ],
+      "special": "Entangling Counter — hooks the ankle and pulls the guard down.",
+      "follow_up": "Chain Yank — a follow-up that drags the enemy off balance.",
+      "recovery": "Coiled Recovery — the chain returns while the sickle guards.",
+      "defense": "Low Control Guard — small deflection and extra Feint control.",
+      "technique": "Still Water reads the low line more cleanly.",
+      "traits": {
+        "deflect": 1,
+        "dash_evades_heavy": false,
+        "extra_safe_feint": 1,
+        "draw_guard": 0,
+        "follow_up_damage": 0,
+        "technique_bonus": {
+          "Still Water": 1
+        }
+      }
+    },
+    "('kusarigama', 'Kagero')": {
+      "name": "Shadow Snare",
+      "basic": {
+        "name": "Flicker Chain",
+        "speed": "Very Fast",
+        "range": "Variable",
+        "pattern": "middle, empty, low"
+      },
+      "combo": [
+        "Flicker Chain",
+        "Mist Snare",
+        "Phantom Pull"
+      ],
+      "special": "Vanishing Snare — the chain disappears, then returns under the guard.",
+      "follow_up": "Hook Follow — a fast follow-up from the blind side.",
+      "recovery": "Light Recovery — the chain covers the return.",
+      "defense": "Flicker Guard — movement and reach instead of deflection.",
+      "technique": "Two extra safe Feint openings each duel.",
+      "traits": {
+        "deflect": 0,
+        "dash_evades_heavy": false,
+        "extra_safe_feint": 2,
+        "draw_guard": 0,
+        "follow_up_damage": 0,
+        "technique_bonus": {}
+      }
+    },
+    "('kusarigama', 'Mizukage')": {
+      "name": "Tidal Chain",
+      "basic": {
+        "name": "Flowing Chain",
+        "speed": "Fast",
+        "range": "Variable",
+        "pattern": "low, middle, side"
+      },
+      "combo": [
+        "Flowing Chain",
+        "Undertow Snare",
+        "Current Pull"
+      ],
+      "special": "Tidal Entangle — redirects the cut and drags it into the chain.",
+      "follow_up": "Drift Hook — a follow-up that keeps the flow.",
+      "recovery": "Fluid Recovery — the chain drifts back to guard.",
+      "defense": "Flowing Guard — small deflection with extra Feint control.",
+      "technique": "Still Water and Mizukage's counter bonus both apply.",
+      "traits": {
+        "deflect": 1,
+        "dash_evades_heavy": false,
+        "extra_safe_feint": 1,
+        "draw_guard": 0,
+        "follow_up_damage": 0,
+        "technique_bonus": {}
+      }
+    },
+    "('kusarigama', 'Kagebushi')": {
+      "name": "Phantom Snare",
+      "basic": {
+        "name": "Ghost Chain",
+        "speed": "Very Fast",
+        "range": "Variable",
+        "pattern": "middle, empty, low"
+      },
+      "combo": [
+        "Ghost Chain",
+        "Empty Snare",
+        "Deceiver Pull"
+      ],
+      "special": "Phantom Entangle — a trap hidden inside the feint line.",
+      "follow_up": "Mirage Hook — a follow-up that seems to come from nowhere.",
+      "recovery": "Tricky Recovery — the chain hides the guard return.",
+      "defense": "Deceptive Guard — movement and reach instead of deflection.",
+      "technique": "One extra safe Feint opening each duel.",
+      "traits": {
+        "deflect": 0,
+        "dash_evades_heavy": false,
+        "extra_safe_feint": 1,
+        "draw_guard": 0,
+        "follow_up_damage": 1,
+        "technique_bonus": {}
+      }
+    }
+  }
+}

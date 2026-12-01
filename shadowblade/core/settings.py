@@ -8,6 +8,8 @@ import json
 import os
 from pathlib import Path
 
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
 SETTINGS_ENV = "SHADOWBLADE_SETTINGS_FILE"
 DEFAULT_FILENAME = "settings.json"
 
@@ -26,7 +28,8 @@ def settings_path(path=None):
     override = os.environ.get(SETTINGS_ENV)
     if override:
         return Path(override)
-    return Path(__file__).with_name(DEFAULT_FILENAME)
+    # Saved next to main.py at the project root, not inside the package.
+    return PROJECT_ROOT / DEFAULT_FILENAME
 
 
 def load_settings(path=None):

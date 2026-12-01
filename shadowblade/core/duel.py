@@ -6,91 +6,20 @@ them together turn by turn.
 
 All input and output goes through a small UI object, so a whole duel can
 be scripted and tested without a terminal (see QuietUI and the tests).
+The real on-screen adapter is shadowblade.ui.combat_view.DuelView; a
+future Godot frontend implements the same handful of methods.
 """
 
 import random
 
-import questionary
-from rich.panel import Panel
-
-import combat
-import tactics as tx
-from animation import animator, menu_style
-from movesets import net_safe_feint_limit
+from shadowblade.core import combat
+from shadowblade.core import tactics as tx
+from shadowblade.core.movesets import net_safe_feint_limit
 
 
 # =====================================================================
 # UI adapters
 # =====================================================================
-class TerminalUI:
-    """Real terminal input/output using Rich and Questionary."""
-
-    def choose(self, prompt, choices):
-        return questionary.select(
-            prompt, choices=choices, pointer=">", style=menu_style(),
-        ).ask()
-
-    def choose_clash(self):
-        labels = [f"{c} — {tx.CLASH_HELP[c]}" for c in tx.CLASH_CHOICES]
-        pick = self.choose("CLASH! Blades bound — how do you break it?", labels)
-        if pick is None:
-            return "Push"
-        return pick.split(" — ")[0]
-
-    def ask_consumable(self, items, health, max_health, techniques):
-        return combat.ask_consumable(items, health, max_health, techniques)
-
-    def note(self, text, color="white"):
-        combat.console.print(f"[{color}]{text}[/{color}]")
-
-    def phase(self, enemy, phase, opening):
-        combat.show_phase_transition(enemy, phase, opening=opening)
-
-    def enemy_panel(self, turn, enemy, enemy_health, seen, history,
-                    feint_streak, enemy_advantage, extra):
-        combat.show_enemy_turn(
-            turn, enemy, enemy_health, seen, history,
-            feint_streak, enemy_advantage, extra=extra,
-        )
-
-    def offence_panel(self, turn, enemy, enemy_health, lines):
-        max_health = enemy.get("hp", combat.ENEMY_MAX_HEALTH)
-        combat.console.print()
-        combat.console.print(Panel(
-            f"[bold red]{enemy.get('name', combat.ENEMY_NAME)}[/bold red]\n"
-            f"{combat.health_bar(enemy_health, max_health, 'red')}  "
-            f"{enemy_health}/{max_health}\n\n"
-            "[bold green]YOU HOLD THE INITIATIVE.[/bold green] "
-            "[white]Choose your attack — he must read you.[/white]\n"
-            + "\n".join(lines),
-            title=f"Turn {turn} — your tempo",
-            border_style="green",
-            padding=(1, 2),
-        ))
-
-    def string_panel(self, beat, total, seen):
-        insight = f"\n[cyan]{seen['insight']}[/cyan]" if seen.get("insight") else ""
-        combat.console.print(Panel(
-            f"[italic yellow]{seen['clue']}[/italic yellow]{insight}",
-            title=f"[bold red]STRING — strike {beat} of {total}[/bold red]",
-            border_style="red",
-        ))
-
-    def player_panel(self, health, max_health, stance, opening, techniques,
-                     sharpened_edge, consumable_status, extra):
-        combat.show_player_status(
-            health, max_health, stance, opening, techniques,
-            sharpened_edge, consumable_status, extra=extra,
-        )
-
-    def exchange(self, turn, action, result, intent):
-        animator.combat_beat(combat.console, action, result, intent=intent)
-        combat.console.print(f"[bold white]Turn {turn} — {action}[/bold white]")
-        for text, color in result["messages"]:
-            combat.console.print("  ", end="")
-            animator.type_line(combat.console, text, color, rate=0.6)
-
-
 class QuietUI:
     """Scripted, silent UI for tests and simulations.
 
@@ -169,7 +98,9 @@ class Duel:
 
     def __init__(self, enemy, stance, player_state, rng=None, ui=None):
         self.rng = rng or random
-        self.ui = ui or TerminalUI()
+        if ui is None:
+            raise ValueError("Duel needs a ui adapter (DuelView, QuietUI, ...)")
+        self.ui = ui
         self.enemy = dict(enemy)
         self.stance = stance
         ps = player_state
@@ -309,8 +240,8 @@ class Duel:
                 injuries.append(f"{label} x{self.injuries[part]}")
         lines = [
             f"Posture {self._bar(self.player_posture, tx.PLAYER_POSTURE_MAX, 'yellow')} "
-            f"{self.player_posture}/{tx.PLAYER_POSTURE_MAX}   "
-            f"Qi {self._bar(self.qi, self.qi_cap, 'magenta')} {self.qi}/{self.qi_cap}",
+            f"{self.player_posture}/{tx.PLAYER_POSTURE_MAX}",
+            f"Qi      {self._bar(self.qi, self.qi_cap, 'magenta')} {self.qi}/{self.qi_cap}",
             f"Range: {tx.BAND_LABELS[self.band]}  (your weapon wants "
             f"{tx.BAND_LABELS.get(tx.weapon_band(self.weapon), 'ANY')})",
         ]

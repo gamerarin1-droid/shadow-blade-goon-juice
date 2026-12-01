@@ -233,18 +233,40 @@ py -m pip install -r requirements.txt
 py main.py
 ```
 
-Follow the on-screen menus and use the arrow keys to navigate interactive selections.
+The game opens full-screen. **Click** any choice with the mouse, or press its
+**number**, or use the arrow keys / Tab and Enter. **Space** (or a click on the
+story) skips text animations, the mouse wheel scrolls the story, and **Ctrl+Q** quits.
+Your run status (HP, posture, qi, stats, wounds, items) stays visible on the right.
+
+Prefer the original scrolling version? Run:
+
+```bash
+py main.py --classic
+```
+
+Use Windows Terminal (or any modern terminal) for mouse support.
 
 ## 🛠️ Development
 
 Shadow Blade is built using:
 
 - **Python 3** — Core game implementation.
-- **Rich** — Terminal presentation and visual interface.
-- **Questionary** — Interactive menus and player selections.
+- **Textual** — Full-screen app with mouse support.
+- **Rich** — Panels, colours and text styling.
+- **Questionary** — Arrow-key menus for the classic (`--classic`) mode.
 - **pytest / unittest** — Testing and regression verification, as used by the project.
 
-The project is being developed with a modular architecture, keeping combat systems, game data, progression and presentation as separate as practical.
+The code is split for an eventual move to a 2D engine (Godot):
+
+```
+main.py                 start the game
+shadowblade/core/       pure game rules + data (no screen code)
+shadowblade/ui/         frontend port, animation, duel panels
+shadowblade/game.py     run flow and menus
+shadowblade/frontends/  textual_app.py (full-screen) and classic.py
+tools/                  export_godot_data.py -> data/godot/*.json
+docs/ARCHITECTURE.md    how it all fits, and the Godot porting plan
+```
 
 ### Long-term vision
 

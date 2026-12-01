@@ -7,3 +7,4 @@ venv/
 *.log
 settings.json
 settings.json.tmp
+crash.log

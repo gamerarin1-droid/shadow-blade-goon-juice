@@ -1,0 +1,344 @@
+{
+  "ADAPT_LEVEL": {
+    "regular": 1,
+    "miniboss": 2,
+    "boss": 3
+  },
+  "BANDS": [
+    "close",
+    "mid",
+    "far"
+  ],
+  "BAND_LABELS": {
+    "close": "CLOSE",
+    "mid": "MID",
+    "far": "FAR"
+  },
+  "BREATH_ACTION": "Regulate Breath",
+  "BREATH_POSTURE": 3,
+  "BREATH_QI": 2,
+  "CLASH_BEATS": {
+    "Push": "Slip",
+    "Slip": "Yield",
+    "Yield": "Push"
+  },
+  "CLASH_CHOICES": [
+    "Push",
+    "Slip",
+    "Yield"
+  ],
+  "CLASH_COUNTER_DAMAGE": 5,
+  "CLASH_HELP": {
+    "Push": "Overpower the bind. Beats Slip.",
+    "Slip": "Slide off his blade. Beats Yield.",
+    "Yield": "Give way and redirect his force. Beats Push."
+  },
+  "DECEPTION_BY_KIND": {
+    "regular": 1,
+    "miniboss": 2,
+    "boss": 2
+  },
+  "DECEPTIVE_FIGHTERS": [
+    "bell_duelist",
+    "bell_widow",
+    "lantern_keeper",
+    "trickster"
+  ],
+  "DEFAULT_CLASH_TASTE": {
+    "Push": 3,
+    "Slip": 3,
+    "Yield": 3
+  },
+  "DEFAULT_REACTIONS": {
+    "guard_high": 3,
+    "guard_low": 3,
+    "evade": 2,
+    "counter": 2
+  },
+  "DEFAULT_STATS": {
+    "strength": 1,
+    "perception": 1,
+    "spirit": 1
+  },
+  "DEFENCE_HABIT_COUNTERS": {
+    "Parry High": [
+      "low",
+      "feint"
+    ],
+    "Parry Low": [
+      "high",
+      "feint"
+    ],
+    "Dash Slash": [
+      "heavy"
+    ],
+    "Iaido Strike": [
+      "heavy"
+    ],
+    "Step Back": [
+      "low"
+    ],
+    "Regulate Breath": [
+      "heavy"
+    ]
+  },
+  "DEVIATION_BACKLASH": 3,
+  "DEVIATION_BASE_CHANCE": 0.6,
+  "DEVIATION_QI_SCAR": 2,
+  "DEVIATION_SPIRIT_REDUCTION": 0.15,
+  "ENEMY_POSTURE_MAX": {
+    "regular": 8,
+    "miniboss": 10,
+    "boss": 13
+  },
+  "ENEMY_REACTIONS": [
+    "guard_high",
+    "guard_low",
+    "evade",
+    "counter"
+  ],
+  "EXECUTION_ACTION": "Execution — finish his broken guard",
+  "EXECUTION_DAMAGE": 9,
+  "FALSE_CLUE_CHANCE": 0.25,
+  "FIGHTER_CLASH_TASTE": {
+    "aggressor": {
+      "Push": 5,
+      "Slip": 2,
+      "Yield": 1
+    },
+    "ash_gate": {
+      "Push": 4,
+      "Slip": 2,
+      "Yield": 2
+    },
+    "trickster": {
+      "Push": 1,
+      "Slip": 4,
+      "Yield": 3
+    },
+    "counterfighter": {
+      "Push": 2,
+      "Slip": 2,
+      "Yield": 4
+    }
+  },
+  "FIGHTER_POWER": {
+    "aggressor": 3,
+    "ash_gate": 4,
+    "tide_champion": 3,
+    "moon_warden": 4
+  },
+  "FIGHTER_RANGE": {
+    "aggressor": "close",
+    "balanced": "mid",
+    "distance": "far",
+    "trickster": "mid",
+    "counterfighter": "mid",
+    "ash_gate": "mid",
+    "mist_walker": "mid",
+    "reed_stalker": "close",
+    "lantern_keeper": "far",
+    "drowned_spear": "far",
+    "bell_duelist": "mid",
+    "tide_champion": "mid",
+    "moon_warden": "far",
+    "pale_heron": "far",
+    "bell_widow": "close"
+  },
+  "FIGHTER_REACTIONS": {
+    "aggressor": {
+      "guard_high": 2,
+      "guard_low": 2,
+      "evade": 1,
+      "counter": 4
+    },
+    "counterfighter": {
+      "guard_high": 3,
+      "guard_low": 3,
+      "evade": 1,
+      "counter": 4
+    },
+    "distance": {
+      "guard_high": 2,
+      "guard_low": 2,
+      "evade": 4,
+      "counter": 1
+    },
+    "trickster": {
+      "guard_high": 2,
+      "guard_low": 2,
+      "evade": 3,
+      "counter": 2
+    },
+    "ash_gate": {
+      "guard_high": 3,
+      "guard_low": 3,
+      "evade": 1,
+      "counter": 3
+    },
+    "reed_stalker": {
+      "guard_high": 2,
+      "guard_low": 2,
+      "evade": 4,
+      "counter": 2
+    },
+    "drowned_spear": {
+      "guard_high": 2,
+      "guard_low": 3,
+      "evade": 3,
+      "counter": 2
+    },
+    "bell_widow": {
+      "guard_high": 2,
+      "guard_low": 2,
+      "evade": 3,
+      "counter": 3
+    },
+    "moon_warden": {
+      "guard_high": 3,
+      "guard_low": 3,
+      "evade": 2,
+      "counter": 3
+    }
+  },
+  "GUARD_BREAK_DAMAGE": 2,
+  "HABIT_NOTES": {
+    "Parry High": "He has been watching your high guard.",
+    "Parry Low": "He has been watching your low guard.",
+    "Dash Slash": "He has learned the rhythm of your dash.",
+    "Iaido Strike": "He has been timing your draw.",
+    "Step Back": "He has noticed you keep giving ground.",
+    "Regulate Breath": "He has noticed you stopping to breathe.",
+    "Strike High": "He is ready for your high strike.",
+    "Strike Low": "He is ready for your low strike.",
+    "Heavy Blow": "He has read the wind-up of your heavy blow.",
+    "Pressing Feint": "Your pressing feints no longer move him."
+  },
+  "HABIT_THRESHOLD": {
+    "1": 3,
+    "2": 3,
+    "3": 2
+  },
+  "HABIT_WINDOW": 4,
+  "HEAVY_BLOW": "Heavy Blow",
+  "HEAVY_WHIFF_PUNISH": 3,
+  "INJURY_CAP": 2,
+  "INJURY_TEXT": {
+    "arm": "Wounded arm: their strikes deal 1 less per wound",
+    "leg": "Wounded leg: their footwork fails"
+  },
+  "MAX_OFFENCE_CHAIN": 3,
+  "MAX_STAT": 6,
+  "OFFENCE_ACTIONS": [
+    "Strike High",
+    "Strike Low",
+    "Heavy Blow",
+    "Pressing Feint"
+  ],
+  "OFFENCE_HABIT_COUNTERS": {
+    "Strike High": [
+      "guard_high"
+    ],
+    "Strike Low": [
+      "guard_low"
+    ],
+    "Heavy Blow": [
+      "evade"
+    ],
+    "Pressing Feint": [
+      "evade"
+    ]
+  },
+  "PLAYER_POSTURE_MAX": 10,
+  "PRESSING_FEINT": "Pressing Feint",
+  "QI_BASE": 4,
+  "QI_FORCE_ACTION": "Qi Surge — FORCE the meridians (deviation risk)",
+  "QI_PER_SPIRIT": 2,
+  "QI_SURGE_ACTION": "Qi Surge (2 qi) — empower your next hit",
+  "QI_SURGE_COST": 2,
+  "QI_SURGE_DAMAGE": 3,
+  "QI_SURGE_POSTURE": 2,
+  "REACTION_TEXT": {
+    "guard_high": "raises a high guard",
+    "guard_low": "drops into a low guard",
+    "evade": "gives ground",
+    "counter": "cuts into your attack"
+  },
+  "STAGGER_HIT_BONUS": 0,
+  "STAT_KEYS": [
+    "strength",
+    "perception",
+    "spirit"
+  ],
+  "STAT_LABELS": {
+    "strength": "Strength — harder strikes, heavier posture damage, wins clashes",
+    "perception": "Perception — truer reads of clues and of his guard",
+    "spirit": "Spirit — deeper qi pool, safer qi deviation"
+  },
+  "STEP_BACK_ACTION": "Step Back",
+  "STEP_BACK_HEAVY_DAMAGE": 4,
+  "STRIKE_DAMAGE": {
+    "Strike High": 4,
+    "Strike Low": 4,
+    "Heavy Blow": 6
+  },
+  "STRIKE_HIGH": "Strike High",
+  "STRIKE_LOW": "Strike Low",
+  "STRING_CHANCE": {
+    "regular": 0.12,
+    "miniboss": 0.25,
+    "boss": 0.3
+  },
+  "STRING_CLEAN_POSTURE": 3,
+  "STRING_DEFENCES": [
+    "Parry High",
+    "Parry Low",
+    "Dash Slash",
+    "Step Back"
+  ],
+  "TACTICAL_HELP": [
+    [
+      "Initiative",
+      "Win an exchange (clean parry, counter, feint, clash) and you attack next: Strike High/Low, Heavy Blow or Pressing Feint. He must read you."
+    ],
+    [
+      "Posture",
+      "Clean reads and heavy blows wear his posture down. Break it and choose Execution. Break yours and you stagger, unable to read his next clue."
+    ],
+    [
+      "Qi",
+      "Qi Surge empowers your next hit. Regulate Breath restores qi and posture but leaves you open. Forcing a surge on empty qi risks qi deviation."
+    ],
+    [
+      "Adaptation",
+      "Lean on one answer and he learns it. Vary your reads."
+    ],
+    [
+      "Range",
+      "Close / Mid / Far. Your weapon hits harder at its band; Dash closes in, Step Back opens up. He pulls toward his own band."
+    ],
+    [
+      "Strings",
+      "Strong foes chain 2-3 strikes. Later strikes are harder to read. Weather the whole string to take the tempo."
+    ],
+    [
+      "Reading",
+      "Perception against his Deception: low reads blur or even lie; high reads reveal insight."
+    ],
+    [
+      "Wounds",
+      "Strike High wounds his arm, Strike Low his leg. Heavy hits and sweeps wound you too, and wounds last between duels."
+    ],
+    [
+      "Clash",
+      "When both blades commit at once: Push beats Slip, Slip beats Yield, Yield beats Push. A tie goes to Strength."
+    ]
+  ],
+  "WEAPON_RANGE_BAND": {
+    "Short": "close",
+    "Medium": "mid",
+    "Long": "far",
+    "Very Long": "far",
+    "Variable": null
+  }
+}

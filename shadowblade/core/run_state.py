@@ -11,7 +11,7 @@ existing saves, tests and the developer panel continue to work.
 
 import random
 
-from content import (
+from shadowblade.core.content import (
     BONUSES,
     BONUS_ORDER,
     ITEMS,
@@ -27,7 +27,7 @@ from content import (
     WEAPON_REWARD_POOL,
     region_for_stage,
 )
-from tactics import DEFAULT_STATS, MAX_STAT, STAT_KEYS, empty_injuries
+from shadowblade.core.tactics import DEFAULT_STATS, MAX_STAT, STAT_KEYS, empty_injuries
 
 PLAYER_MAX_HEALTH = 15
 MINIBOSS_CHANCE = 0.20

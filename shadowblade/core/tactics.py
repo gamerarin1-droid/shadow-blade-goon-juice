@@ -18,7 +18,7 @@ Systems:
 
 import random
 
-from synergies import WEAPONS
+from shadowblade.core.synergies import WEAPONS
 
 # =====================================================================
 # Stats

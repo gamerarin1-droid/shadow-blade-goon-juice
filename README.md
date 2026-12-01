@@ -70,7 +70,7 @@ Stats (Strength, Perception, Spirit) grow after every boss and mini-boss.
 
 Every run starts with **three random scrolls**: pick one martial art. Mini-bosses drop 2 scrolls (Uncommon or better), bosses drop 3 (Rare or better). Learned arts can be swapped between fights from the preparation menu, and each art brings its own weapon.
 
-**Rarities:** Common ★ · Uncommon ★★ · Rare ★★★ · Epic ★★★★ · Legendary ★★★★★ · **DEMON KING / ASURA** ★★★★★★ (same tier, two paths). Higher rarity = more stat points, more HP, stronger signature art. Start-roll odds: Common 46%, Uncommon 30%, Rare 15%, Epic 6.5%, Legendary 2%, Demon King 0.25%, Asura 0.25%.
+**Rarities:** Common ★ · Uncommon ★★ · Rare ★★★ · Epic ★★★★ · Legendary ★★★★★ · **DEMON KING / ASURA** ★★★★★★ (same tier, two paths). Higher rarity = more stat points, more HP, stronger signature art. Start-roll odds: Common 48%, Uncommon 31.5%, Rare 16%, Epic 3.25%, Legendary 1%, Demon King 0.125%, Asura 0.125%.
 
 **Classes:**
 

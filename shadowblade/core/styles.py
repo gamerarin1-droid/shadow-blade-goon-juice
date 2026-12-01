@@ -37,8 +37,8 @@ RARITIES = {
 RARITY_ORDER = ["common", "uncommon", "rare", "epic", "legendary", "demon_king", "asura"]
 
 # Roll weights (percent-ish). The top tier is split between its two names.
-START_WEIGHTS = {"common": 46, "uncommon": 30, "rare": 15, "epic": 6.5,
-                 "legendary": 2.0, "demon_king": 0.25, "asura": 0.25}
+START_WEIGHTS = {"common": 48, "uncommon": 31.5, "rare": 16, "epic": 3.25,
+                 "legendary": 1.0, "demon_king": 0.125, "asura": 0.125}
 MINIBOSS_WEIGHTS = {"uncommon": 30, "rare": 40, "epic": 21,
                     "legendary": 8, "demon_king": 0.5, "asura": 0.5}
 BOSS_WEIGHTS = {"rare": 28, "epic": 40, "legendary": 26,

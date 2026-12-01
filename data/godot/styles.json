@@ -243,13 +243,13 @@
     "asura_frenzy": "Every wound you take adds +1 damage to your hits (max +{c}). Executions heal {p} HP."
   },
   "START_WEIGHTS": {
-    "common": 46,
-    "uncommon": 30,
-    "rare": 15,
-    "epic": 6.5,
-    "legendary": 2.0,
-    "demon_king": 0.25,
-    "asura": 0.25
+    "common": 48,
+    "uncommon": 31.5,
+    "rare": 16,
+    "epic": 3.25,
+    "legendary": 1.0,
+    "demon_king": 0.125,
+    "asura": 0.125
   },
   "STYLES": {
     "street_boxing": {

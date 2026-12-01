@@ -3,8 +3,8 @@
     "rare": 28,
     "epic": 40,
     "legendary": 26,
-    "demon_king": 3,
-    "asura": 3
+    "demon_king": 0.25,
+    "asura": 0.25
   },
   "CLASSES": {
     "tank": {

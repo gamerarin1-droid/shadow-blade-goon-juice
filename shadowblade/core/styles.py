@@ -42,7 +42,7 @@ START_WEIGHTS = {"common": 48, "uncommon": 31.5, "rare": 16, "epic": 3.25,
 MINIBOSS_WEIGHTS = {"uncommon": 30, "rare": 40, "epic": 21,
                     "legendary": 8, "demon_king": 0.5, "asura": 0.5}
 BOSS_WEIGHTS = {"rare": 28, "epic": 40, "legendary": 26,
-                "demon_king": 3, "asura": 3}
+                "demon_king": 0.25, "asura": 0.25}
 
 # =====================================================================
 # Classes
